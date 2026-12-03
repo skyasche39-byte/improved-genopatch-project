@@ -1,4 +1,4 @@
-"""Generate segmented Genopatch matches, including the PyTorch/GA hybrid."""
+"""Generate segmented Genopatch matches, including a PyTorch/GA hybrid mode."""
 
 from __future__ import annotations
 
@@ -81,11 +81,12 @@ def _combine(parts: list[np.ndarray], mode: str, fade_frames: int) -> np.ndarray
 
 
 def _segment_plan(total_frames: int, sample_rate: int, segment_seconds: float, mode: str):
+    if not np.isfinite(segment_seconds) or not 1.0 <= segment_seconds <= 30.0:
+        raise ValueError("Segment length must be between 1 and 30 seconds.")
     segment_frames = max(1, round(segment_seconds * sample_rate))
     fade_frames = round(DEFAULT_CROSSFADE_SECONDS * sample_rate) if mode in {"evolving", "hybrid"} else 0
     hop = max(1, segment_frames - fade_frames) if fade_frames else segment_frames
-    starts = list(range(0, total_frames, hop))
-    return starts, segment_frames, fade_frames
+    return list(range(0, total_frames, hop)), segment_frames, fade_frames
 
 
 def _save_result(source: Path, mode: str, output_dir: Path, duration: float, output_sr: int,
@@ -98,13 +99,18 @@ def _save_result(source: Path, mode: str, output_dir: Path, duration: float, out
     audio_path = output_dir / f"match_{suffix}.wav"
     metadata_path = output_dir / f"patches_{suffix}.json"
     wavfile.write(str(audio_path), output_sr, np.clip(combined, -1.0, 1.0).astype(np.float32))
+    note = (
+        "Each segment starts from a PyTorch log-mel CNN prediction and is refined with an evolutionary search scored by multi-scale spectral loss; neighboring renders are crossfaded."
+        if mode == "hybrid" else
+        "Each segment patch is an approximate fit; evolving mode crossfades segment renders rather than interpolating synth controls."
+    )
     metadata_path.write_text(json.dumps({
         "mode": mode,
         "source_audio": source.name,
         "duration_seconds": duration,
         "sample_rate": output_sr,
         "segments": patch_records,
-        "note": ("Each segment starts from a PyTorch log-mel CNN prediction and is refined with a (1 + lambda) evolutionary search using multi-scale spectral loss; neighboring renders are crossfaded." if mode == "hybrid" else "Each segment patch is an approximate fit; evolving mode crossfades segment renders rather than interpolating synth controls."),
+        "note": note,
     }, indent=2) + "\n", encoding="utf-8")
     log(f"Saved {audio_path} ({len(combined) / output_sr:.3f}s)")
     log(f"Saved segment patch data {metadata_path}")
@@ -112,7 +118,7 @@ def _save_result(source: Path, mode: str, output_dir: Path, duration: float, out
 
 
 def _generate_hybrid(source: Path, output_dir: Path, segment_seconds: float, log):
-    """Run CNN initialization + ES tuning independently on each long-form window."""
+    """Use a PyTorch CNN proposal followed by evolutionary refinement per segment."""
     import torch_audio_pipeline as hybrid
 
     source_sr, raw = wavfile.read(str(source))
@@ -121,13 +127,16 @@ def _generate_hybrid(source: Path, output_dir: Path, segment_seconds: float, log
     duration = len(raw) / int(source_sr)
     if duration > MAX_SECONDS:
         raise ValueError(f"Audio is {duration:.1f}s; maximum supported length is {MAX_SECONDS:.0f}s.")
+    starts, segment_frames, _ = _segment_plan(len(raw), int(source_sr), segment_seconds, "hybrid")
     if not TORCH_MODEL.is_file():
-        log("No PyTorch model found. Training a starter model (one-time setup)…")
-        hybrid.train_model(APP_DIR / "training_audio", TORCH_MODEL, synthetic_examples=64, epochs=10,
-                           batch_size=16, device_name="auto", log=log)
-    source = source.resolve()
+        log("No PyTorch checkpoint found; creating a starter model. This first run can take several minutes.")
+        hybrid.train_model(
+            APP_DIR / "training_audio", TORCH_MODEL,
+            synthetic_examples=32, epochs=5, batch_size=8,
+            device_name="auto", log=log,
+        )
+
     mono = _float_audio(raw).mean(axis=1)
-    starts, segment_frames, fade_source_frames = _segment_plan(len(raw), int(source_sr), segment_seconds, "hybrid")
     output_sr = int(hybrid.engine.SR_RENDER)
     synth = hybrid._make_synth()
     rendered: list[np.ndarray] = []
@@ -140,8 +149,8 @@ def _generate_hybrid(source: Path, output_dir: Path, segment_seconds: float, log
         log(f"Hybrid fitting segment {index}/{len(starts)} ({len(target) / source_sr:.1f}s)…")
         initial = hybrid.predict_genes(target, int(source_sr), TORCH_MODEL, "auto")
         genes, audio, loss = hybrid.tune_genes(
-            target, int(source_sr), initial, synth, generations=8, population=4,
-            device_name="auto", log=log,
+            target, int(source_sr), initial, synth,
+            generations=8, population=4, device_name="auto", log=log,
         )
         expected = max(1, round((end - start) * output_sr / source_sr))
         audio = audio[:expected] if len(audio) >= expected else np.pad(audio, (0, expected - len(audio)))
@@ -150,13 +159,14 @@ def _generate_hybrid(source: Path, output_dir: Path, segment_seconds: float, log
             "start_seconds": start / source_sr,
             "end_seconds": end / source_sr,
             "genes": genes.tolist(),
-            "spectral_loss": loss,
+            "spectral_loss": float(loss),
             "initializer": "PyTorch log-mel CNN",
-            "refiner": "(1 + lambda) evolution strategy",
+            "refiner": "evolutionary search",
         })
-    fade_output_frames = round(DEFAULT_CROSSFADE_SECONDS * output_sr)
-    return _save_result(source, "hybrid", output_dir, duration, output_sr, rendered,
-                        patch_records, fade_output_frames, log)
+    return _save_result(
+        source, "hybrid", output_dir, duration, output_sr, rendered, patch_records,
+        round(DEFAULT_CROSSFADE_SECONDS * output_sr), log,
+    )
 
 
 def generate(source: Path, mode: str, output_dir: Path, segment_seconds: float, log):
@@ -213,22 +223,23 @@ def generate(source: Path, mode: str, output_dir: Path, segment_seconds: float, 
             patch_path = segment_out / "best_patch.json"
             if not match_path.is_file() or not patch_path.is_file():
                 raise RuntimeError(f"Segment {index} did not create match.wav and best_patch.json.")
-            match_sr, match = wavfile.read(str(match_path))
+            match_sr, _ = wavfile.read(str(match_path))
             output_sr = int(match_sr) if output_sr is None else output_sr
             match = _read_match(match_path, output_sr)
             if not rendered:
                 out_channels = match.shape[1]
             match = _match_channels(match, out_channels)
             expected = max(1, round((end - start) * output_sr / source_sr))
-            match = _fit_length(match, expected)
-            rendered.append(match)
+            rendered.append(_fit_length(match, expected))
             patch = json.loads(patch_path.read_text(encoding="utf-8"))
             patch_records.append({"start_seconds": start / source_sr, "end_seconds": end / source_sr, "genes": patch.get("genes", [])})
 
     if output_sr is None:
         raise RuntimeError("No audio segments were rendered.")
-    return _save_result(source, mode, output_dir, duration, output_sr, rendered, patch_records,
-                        round(DEFAULT_CROSSFADE_SECONDS * output_sr) if mode == "evolving" else 0, log)
+    return _save_result(
+        source, mode, output_dir, duration, output_sr, rendered, patch_records,
+        round(DEFAULT_CROSSFADE_SECONDS * output_sr) if mode == "evolving" else 0, log,
+    )
 
 
 class TemporalWindow:
@@ -247,8 +258,8 @@ class TemporalWindow:
         ttk.Label(body, text=titles.get(mode, "Long-form"), font=("Segoe UI", 16, "bold")).pack(anchor="w")
         descriptions = {
             "split": "Fits one patch per segment and joins them directly.",
-            "evolving": "Fits overlapping segment patches and crossfades their renders for smoother changes.",
-            "hybrid": "Uses the PyTorch log-mel CNN to initialize each segment, then a genetic search refines it against multi-scale spectral loss.",
+            "evolving": "Fits overlapping segment patches and crossfades their renders for smoother transitions.",
+            "hybrid": "The PyTorch CNN initializes each segment; evolutionary search refines each patch against spectral loss.",
         }
         ttk.Label(body, text=descriptions.get(mode, "") + " Output duration is kept equal to the input.", wraplength=670).pack(anchor="w", pady=(6, 12))
         row = ttk.Frame(body)
