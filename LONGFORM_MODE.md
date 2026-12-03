@@ -1,28 +1,16 @@
 # Long-form, five-layer mode
 
-The default launcher starts `run_longform.py`, which uses the long-form runner in `longform_genopatch.py`:
+The long-form runner accepts up to 120 seconds of audio, analyzes evenly spaced windows, and controls five layered 48-gene synth voices (240 normalized values). Standard mode fits one static patch for the entire reference; its match file duration follows the input but its sound does not track arbitrary note-by-note changes.
 
-- accepts WAV/AIFF target audio up to **120 seconds** and rejects longer files;
-- analyzes up to 48 evenly spaced short windows from a long clip;
-- preserves the reference duration when rendering the match (for example, a 9-second input produces a 9-second render, subject to one output sample of rounding);
-- controls five layered 48-gene synth voices with a 240-value genome;
-- uses a compact neural proposal network and genetic search; and
-- reads optional supervised examples from `training_audio/` when audio has a matching JSON sidecar with all 240 normalized genes.
+## Temporal recreation options
 
-Run from a terminal with `python longform_genopatch.py --cli path/to/reference.wav`. Use `python longform_genopatch.py --cli --self-test` to try the built-in demo. The GUI's **Load WAV** button accepts files up to 120 seconds as well.
+The settings dialog in `run_longform.py` includes:
 
-## Import audio with the GUI
+1. **Split patches** — analyze and fit a patch to each segment, then join segment renders directly.
+2. **Evolving crossfade** — fit overlapping segments and crossfade their rendered audio to make transitions smoother.
 
-Run `Import-Training-Audio.bat` on Windows, or `python training_audio_importer.py` from a terminal. Choose a WAV/AIFF audio file and click **Analyze and add to training folder**. The tool runs the Genopatch patch search, validates the resulting 240 normalized genes, and copies the audio plus a matching `.json` sidecar into `training_audio/`. Existing names are kept; a number is added when needed to avoid overwriting.
+These modes run in `temporal_genopatch.py` and save separate `match_split.wav` or `match_evolving.wav` outputs with a JSON file listing each segment's genes. Select either mode and rerun the input to compare. The default segment size is 8 seconds; adjust it in the mode window. Smaller segments may follow musical changes more closely but require more searches. Evolving mode currently crossfades audio outputs rather than interpolating gene parameters.
 
-These are estimated/pseudo-labels: audio alone cannot determine the exact synthesizer settings that created it. The search finds a patch that approximates the audio, and saves that estimated patch as the label. For true supervised labels, use audio rendered from a known Genopatch patch and its actual gene values.
+Temporal mode currently accepts WAV input, up to 120 seconds. Searches are performed per segment and can take substantial CPU time. The result remains a synthesizer approximation, not exact transcription or source separation.
 
-## Faster training and quality
-
-`run_longform.py` selects fast defaults (16 synthetic examples, 2 epochs, one neural ensemble member) so startup training stays short on ordinary CPUs. Increase the training examples, epochs, and search settings in the settings dialog or CLI when you can trade longer runtime for a more thoroughly trained proposal/search. The compact MLP reduces per-epoch matrix work compared with the former wider/deeper network. A model trained from random synthetic patches is still limited; paired audio and gene labels are needed for meaningful supervised learning from real examples.
-
-## Limitations
-
-The synthesizer renders one static layered patch for the duration of a render. It can match broad timbral/spectral characteristics, but it does not transcribe notes or recreate arbitrary changing arrangements, vocals, or full songs exactly. Length preservation means the generated WAV has the same duration as the input; it does not imply sample-by-sample waveform reconstruction.
-
-For supervised examples, put `name.wav` and `name.json` in `training_audio/`; the JSON must contain a `genes` list (or be a JSON list) of exactly 240 values in [0, 1]. Audio files longer than 120 seconds are rejected.
+For supervised examples, place audio and a JSON sidecar in `training_audio/`; the JSON must contain a `genes` list (or be a JSON list) of exactly 240 values in [0, 1].
