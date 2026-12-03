@@ -81,7 +81,6 @@ def _expanded_layout():
 
 engine.N_GENES = VOICE_COUNT * VOICE_GENES
 engine.GENE_LAYOUT = _expanded_layout()
-# New filename ensures no old model is confused with the 240-output network.
 engine.NET_CACHE = Path(__file__).resolve().parent / "out" / "patchnet_240.npz"
 
 
@@ -89,9 +88,7 @@ def _layered_render(self, genes, sr=engine.SR_RENDER, duration=engine.DURATION_S
     genome = np.asarray(genes, dtype=np.float64).reshape(engine.N_GENES)
     layers = []
     for layer in range(VOICE_COUNT):
-        # IMPORTANT: the original decoder reshapes using engine.N_GENES (240).
-        # Pass a full-size genome with this voice in its first 48 slots; passing
-        # only 48 values causes the reshape error that made Evolve fail.
+        # The base decoder expects a full-size genome even for one voice.
         voice_genes = np.zeros(engine.N_GENES, dtype=np.float64)
         start = layer * VOICE_GENES
         voice_genes[:VOICE_GENES] = genome[start:start + VOICE_GENES]
@@ -111,12 +108,10 @@ def _long_extract(self, audio, sr=None):
     source_sr = int(sr or self.sr)
     seconds = x.size / max(source_sr, 1)
     if seconds > MAX_AUDIO_SECONDS + 1e-6:
-        raise ValueError(f"Audio is {seconds:.1f}s; maximum supported length is {MAX_AUDIO_SECONDS:.0f} seconds.")
+        raise ValueError(f"Audio is {seconds:.1f}s; maximum supported length is 120 seconds.")
     window = max(int(engine.FIT_DURATION_S * source_sr), 1)
     if x.size <= window:
         return _base_extract(self, x, sr=source_sr)
-    # More evenly spread samples improve long-clip coverage while bounding the
-    # analysis cost independently of the input duration.
     count = min(48, max(2, int(np.ceil(x.size / window))))
     starts = np.linspace(0, max(0, x.size - window), count, dtype=int)
     vectors = [_base_extract(self, x[start:start + window], sr=source_sr) for start in starts]
@@ -196,12 +191,7 @@ engine.make_training_set = _make_training_set
 
 
 def _efficient_patchnet_init(self, in_dim, hidden=(256, 192, 128), seed=0):
-    """Initialize a compact, He-initialized CPU MLP with 240 gene outputs.
-
-    The narrower three-layer network cuts matrix work substantially compared
-    with the previous 384/384/256/192 layout, keeping training responsive while
-    retaining enough capacity for the neural proposal stage.
-    """
+    """Initialize a compact, He-initialized CPU MLP with 240 gene outputs."""
     rng = np.random.default_rng(seed)
     sizes = (in_dim,) + tuple(hidden) + (engine.N_GENES,)
     self.w = []
@@ -232,8 +222,7 @@ def _long_run_pipeline(*args, **kwargs):
         sr = args[1]
     if target is None or not sr:
         raise ValueError("Could not determine target audio duration.")
-    target_array = np.asarray(target)
-    _ACTIVE_RENDER_SECONDS = min(float(target_array.shape[0]) / int(sr), MAX_AUDIO_SECONDS)
+    _ACTIVE_RENDER_SECONDS = min(float(np.asarray(target).shape[0]) / int(sr), MAX_AUDIO_SECONDS)
     try:
         return _base_run_pipeline(*args, **kwargs)
     finally:
@@ -244,8 +233,21 @@ engine.run_pipeline = _long_run_pipeline
 
 
 def _duration_render(self, genes, sr=engine.SR_RENDER, duration=engine.DURATION_S, stereo=False, quality="full"):
-    actual_duration = _ACTIVE_RENDER_SECONDS if _ACTIVE_RENDER_SECONDS is not None and duration == engine.DURATION_S else duration
-    return _layered_render(self, genes, sr=sr, duration=actual_duration, stereo=stereo, quality=quality)
+    # Optimization renders can intentionally use short windows. Override only
+    # the final/default-duration render, then enforce its exact frame count so
+    # the saved match cannot silently end early or run longer than the input.
+    is_final_render = _ACTIVE_RENDER_SECONDS is not None and duration == engine.DURATION_S
+    actual_duration = _ACTIVE_RENDER_SECONDS if is_final_render else duration
+    audio = _layered_render(self, genes, sr=sr, duration=actual_duration, stereo=stereo, quality=quality)
+    if is_final_render:
+        expected_frames = max(1, int(round(float(sr) * actual_duration)))
+        current_frames = audio.shape[0]
+        if current_frames > expected_frames:
+            audio = audio[:expected_frames]
+        elif current_frames < expected_frames:
+            padding_shape = (expected_frames - current_frames,) + audio.shape[1:]
+            audio = np.concatenate((audio, np.zeros(padding_shape, dtype=audio.dtype)), axis=0)
+    return audio
 
 
 engine.SynthEngine.render = _duration_render
