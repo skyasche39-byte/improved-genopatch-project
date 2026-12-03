@@ -45,7 +45,7 @@ def _settings_dialog(args):
             "Training epochs": ("train_epochs", args.train_epochs, 1, 12),
         }
         variables = {}
-        ttk.Label(root, text="More search/training can improve results but takes longer.", wraplength=420).grid(
+        ttk.Label(root, text="More search/training can improve results but takes longer.", wraplength=480).grid(
             row=0, column=0, columnspan=3, padx=14, pady=(12, 8), sticky="w"
         )
         for row, (label, (attribute, initial, low, high)) in enumerate(values.items(), start=1):
@@ -65,6 +65,7 @@ def _settings_dialog(args):
         ttk.Radiobutton(choices, text="Standard (one patch)", variable=selected_mode, value="standard").pack(anchor="w")
         ttk.Radiobutton(choices, text="1 — Split patches", variable=selected_mode, value="split").pack(anchor="w")
         ttk.Radiobutton(choices, text="2 — Evolving crossfade", variable=selected_mode, value="evolving").pack(anchor="w")
+        ttk.Radiobutton(choices, text="3 — PyTorch + genetic hybrid", variable=selected_mode, value="hybrid").pack(anchor="w")
 
         accepted = {"value": False}
 
@@ -98,7 +99,7 @@ def main():
     use_gui = not args.cli or args.gui
     if use_gui:
         args = _settings_dialog(args)
-        if args.temporal_mode in {"split", "evolving"}:
+        if args.temporal_mode in {"split", "evolving", "hybrid"}:
             from temporal_genopatch import launch_temporal_gui
 
             return launch_temporal_gui(args.temporal_mode)
