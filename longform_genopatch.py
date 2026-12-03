@@ -1,4 +1,4 @@
-"""Long-form, five-layer Genopatch mode (up to 60 seconds).
+"""Long-form, five-layer Genopatch mode (up to 120 seconds).
 
 The 240-gene genome is five independently controlled 48-gene synth voices.
 Long references are summarized over short windows. Optional supervised examples
@@ -16,7 +16,7 @@ from scipy.io import wavfile
 import advanced_genopatch  # installs the ensemble optimizer
 import genopatch as engine
 
-MAX_AUDIO_SECONDS = 60.0
+MAX_AUDIO_SECONDS = 120.0
 VOICE_COUNT = 5
 VOICE_GENES = 48
 TRAINING_DIR = Path(__file__).resolve().parent / "training_audio"
@@ -81,7 +81,7 @@ def _expanded_layout():
 
 engine.N_GENES = VOICE_COUNT * VOICE_GENES
 engine.GENE_LAYOUT = _expanded_layout()
-# New filename ensures no old 144-output model is confused with the 240-output net.
+# New filename ensures no old model is confused with the 240-output network.
 engine.NET_CACHE = Path(__file__).resolve().parent / "out" / "patchnet_240.npz"
 
 
@@ -111,11 +111,13 @@ def _long_extract(self, audio, sr=None):
     source_sr = int(sr or self.sr)
     seconds = x.size / max(source_sr, 1)
     if seconds > MAX_AUDIO_SECONDS + 1e-6:
-        raise ValueError(f"Audio is {seconds:.1f}s; maximum supported length is {MAX_AUDIO_SECONDS:.0f}s.")
+        raise ValueError(f"Audio is {seconds:.1f}s; maximum supported length is {MAX_AUDIO_SECONDS:.0f} seconds.")
     window = max(int(engine.FIT_DURATION_S * source_sr), 1)
     if x.size <= window:
         return _base_extract(self, x, sr=source_sr)
-    count = min(24, max(2, int(np.ceil(x.size / window))))
+    # More evenly spread samples improve long-clip coverage while bounding the
+    # analysis cost independently of the input duration.
+    count = min(48, max(2, int(np.ceil(x.size / window))))
     starts = np.linspace(0, max(0, x.size - window), count, dtype=int)
     vectors = [_base_extract(self, x[start:start + window], sr=source_sr) for start in starts]
     return np.mean(vectors, axis=0)
@@ -140,7 +142,7 @@ def _read_audio_untruncated(path: Path):
         raise ValueError(f"Audio file is empty: {path}")
     seconds = data.size / int(sr)
     if seconds > MAX_AUDIO_SECONDS + 1e-6:
-        raise ValueError(f"{path.name} is {seconds:.1f}s; maximum supported length is 60 seconds.")
+        raise ValueError(f"{path.name} is {seconds:.1f}s; maximum supported length is 120 seconds.")
     peak = float(np.max(np.abs(data)))
     if peak > 0:
         data = data / peak
@@ -193,8 +195,13 @@ def _make_training_set(synth, feats, n, seed, on_progress=None):
 engine.make_training_set = _make_training_set
 
 
-def _larger_patchnet_init(self, in_dim, hidden=(384, 384, 256, 192), seed=0):
-    """Initialize a wider/deeper CPU MLP with 240 gene outputs."""
+def _efficient_patchnet_init(self, in_dim, hidden=(256, 192, 128), seed=0):
+    """Initialize a compact, He-initialized CPU MLP with 240 gene outputs.
+
+    The narrower three-layer network cuts matrix work substantially compared
+    with the previous 384/384/256/192 layout, keeping training responsive while
+    retaining enough capacity for the neural proposal stage.
+    """
     rng = np.random.default_rng(seed)
     sizes = (in_dim,) + tuple(hidden) + (engine.N_GENES,)
     self.w = []
@@ -207,7 +214,7 @@ def _larger_patchnet_init(self, in_dim, hidden=(384, 384, 256, 192), seed=0):
     self._t = 0
 
 
-engine.PatchNet.__init__ = _larger_patchnet_init
+engine.PatchNet.__init__ = _efficient_patchnet_init
 advanced_genopatch.EnsembleGeneticOptimizer.synthetic_examples = 320
 advanced_genopatch.EnsembleGeneticOptimizer.neural_epochs = 20
 
@@ -225,7 +232,8 @@ def _long_run_pipeline(*args, **kwargs):
         sr = args[1]
     if target is None or not sr:
         raise ValueError("Could not determine target audio duration.")
-    _ACTIVE_RENDER_SECONDS = min(float(np.asarray(target).shape[0]) / int(sr), MAX_AUDIO_SECONDS)
+    target_array = np.asarray(target)
+    _ACTIVE_RENDER_SECONDS = min(float(target_array.shape[0]) / int(sr), MAX_AUDIO_SECONDS)
     try:
         return _base_run_pipeline(*args, **kwargs)
     finally:
