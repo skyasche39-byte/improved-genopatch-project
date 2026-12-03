@@ -1,115 +1,48 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-rem Keep the window open when double-clicked. Explorer starts .bat files
-rem with "cmd /c", which closes the window the instant anything fails.
+rem Keep the window open for setup troubleshooting.
 if /I not "%~1"=="KEEPOPEN" (
     cmd /k "%~f0" KEEPOPEN
     exit /b
 )
 
-title Install Python for Genopatch
 cd /d "%~dp0"
+title Install Genopatch
 
-set "PY_VER=3.12.10"
-set "DEST=%USERPROFILE%\Desktop\Python"
-set "WORKDIR=%~dp0PythonSetup"
-set "LOG=%~dp0PythonInstallLog.txt"
+set "PY=%USERPROFILE%\Desktop\Python\python.exe"
+if not exist "%PY%" set "PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+if not exist "%PY%" set "PY=python"
+
 set "REQ=%~dp0requirements.txt"
-set "ENGINE=%~dp0genopatch.py"
+set "LOG=%~dp0PythonInstallLog.txt"
+echo === Genopatch setup === > "%LOG%"
+echo Using: %PY% >> "%LOG%"
 
-if /I "%PROCESSOR_ARCHITECTURE%"=="ARM64" (
-    set "INSTALLER=python-%PY_VER%-arm64.exe"
-) else (
-    set "INSTALLER=python-%PY_VER%-amd64.exe"
-)
-set "URL=https://www.python.org/ftp/python/%PY_VER%/%INSTALLER%"
-set "SETUP=%WORKDIR%\%INSTALLER%"
-
-echo. > "%LOG%"
-call :log "=== Python %PY_VER% installer (genopatch-engine) ==="
-call :log "This folder:  %~dp0"
-call :log "Destination:  %DEST%"
-call :log "Download:     %URL%"
-call :log "Log file:     %LOG%"
-call :log ""
-
-if exist "%DEST%\python.exe" (
-    call :log "Python is already at %DEST%\python.exe"
-    goto :after_install
-)
-
-mkdir "%WORKDIR%" 2>nul
-
-call :log "Downloading installer with curl..."
-curl.exe -L --fail --retry 3 --output "%SETUP%" "%URL%"
+"%PY%" --version
 if errorlevel 1 (
-    call :log "curl failed, trying PowerShell instead..."
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri '%URL%' -OutFile '%SETUP%' -UseBasicParsing"
+    echo Python was not found. Run Install-Python.bat or install Python 3.12 first.
+    echo Python was not found.>>"%LOG%"
+    pause
+    exit /b 1
 )
 
-if not exist "%SETUP%" (
-    call :log "ERROR: installer file was not downloaded."
-    call :log "Check your internet connection, then run this file again."
-    goto :hold
+"%PY%" -m pip install --upgrade pip
+"%PY%" -m pip install -r "%REQ%"
+set "ERR=!errorlevel!"
+if not "!ERR!"=="0" (
+    echo.
+    echo Requirements could not be installed.
+    echo If PyTorch GPU support is needed, install a matching CUDA or MPS build first.
+    echo See PYTORCH_PIPELINE.md for optional GPU setup.
+    echo pip install exit code: !ERR!>>"%LOG%"
+    pause
+    exit /b !ERR!
 )
 
-for %%A in ("%SETUP%") do (
-    call :log "Downloaded: %%~fA  size=%%~zA bytes"
-    if %%~zA LSS 1000000 (
-        call :log "ERROR: download looks too small (%%~zA bytes). File is probably not the installer."
-        goto :hold
-    )
-)
-
-call :log "Running official installer into Desktop\Python ..."
-"%SETUP%" /passive InstallAllUsers=0 PrependPath=1 Include_pip=1 Include_test=0 Include_launcher=1 InstallLauncherAllUsers=0 Shortcuts=0 AssociateFiles=1 TargetDir="%DEST%"
-set "INST_ERR=!errorlevel!"
-call :log "Installer exit code: !INST_ERR!"
-
-:after_install
-if not exist "%DEST%\python.exe" (
-    call :log "ERROR: python.exe was not found at %DEST%"
-    call :log "If a Python setup window is still open, finish it there."
-    call :log "Also check: %LOCALAPPDATA%\Programs\Python"
-    goto :hold
-)
-
-call :log ""
-call :log "Installed OK."
-"%DEST%\python.exe" --version >> "%LOG%" 2>&1
-"%DEST%\python.exe" --version
-"%DEST%\python.exe" -m pip --version >> "%LOG%" 2>&1
-"%DEST%\python.exe" -m pip --version
-
-if exist "%REQ%" (
-    call :log ""
-    call :log "Installing genopatch packages from %REQ%"
-    "%DEST%\python.exe" -m pip install --upgrade pip
-    "%DEST%\python.exe" -m pip install -r "%REQ%"
-    if errorlevel 1 call :log "WARNING: pip install reported an error. Python itself is still installed."
-)
-
-call :log ""
-call :log "Done. You can run:"
-call :log "  %DEST%\python.exe"
-if exist "%ENGINE%" (
-    call :log "Example:"
-    call :log "  %DEST%\python.exe %ENGINE% --self-test"
-)
-
-:hold
+"%PY%" -c "import numpy, scipy, pygame, torch; print('Python dependencies OK'); print('PyTorch', torch.__version__); print('Device:', 'cuda' if torch.cuda.is_available() else ('mps' if hasattr(torch.backends,'mps') and torch.backends.mps.is_available() else 'cpu'))"
 echo.
-echo -------------------------------------------
-echo This window will stay open.
-echo Full log saved to:
-echo   %LOG%
-echo -------------------------------------------
-echo.
+echo Setup complete. You can now use Run-Genopatch.bat, Import-Training-Audio.bat,
+echo or Run-PyTorch-Pipeline.bat.
 pause
-exit /b 0
-
-:log
-echo %~1
-echo %~1>> "%LOG%"
-goto :eof
+endlocal
