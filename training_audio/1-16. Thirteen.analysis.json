@@ -1,0 +1,103 @@
+{
+  "file": {
+    "name": "1-16. Thirteen.mp3",
+    "format": "mp3",
+    "sizeBytes": 5288918,
+    "approxBitrateKbps": 240
+  },
+  "audio": {
+    "durationSeconds": 176.51,
+    "durationFormatted": "2:57",
+    "sampleRateHz": 48000,
+    "channels": 2
+  },
+  "tempo": {
+    "bpm": 120
+  },
+  "key": {
+    "root": "G",
+    "scale": "major",
+    "name": "G major",
+    "camelot": "9B",
+    "confidence": 0.81
+  },
+  "loudness": {
+    "integratedLUFS": -16.5,
+    "peakDbFS": -2.4
+  },
+  "structure": {
+    "segmentSeconds": 11.03,
+    "note": "Coarse RMS loudness (dBFS) per time segment from start to end — use it to infer arrangement: quiet intros, builds, drops, outros.",
+    "energyTimeline": [
+      {
+        "t": 0,
+        "db": -24
+      },
+      {
+        "t": 11,
+        "db": -18.9
+      },
+      {
+        "t": 22.1,
+        "db": -27.9
+      },
+      {
+        "t": 33.1,
+        "db": -23.8
+      },
+      {
+        "t": 44.1,
+        "db": -19.8
+      },
+      {
+        "t": 55.2,
+        "db": -16
+      },
+      {
+        "t": 66.2,
+        "db": -21.4
+      },
+      {
+        "t": 77.2,
+        "db": -22.5
+      },
+      {
+        "t": 88.3,
+        "db": -37.7
+      },
+      {
+        "t": 99.3,
+        "db": -22.6
+      },
+      {
+        "t": 110.3,
+        "db": -34.5
+      },
+      {
+        "t": 121.4,
+        "db": -26.5
+      },
+      {
+        "t": 132.4,
+        "db": -25.8
+      },
+      {
+        "t": 143.4,
+        "db": -16.2
+      },
+      {
+        "t": 154.4,
+        "db": -22
+      },
+      {
+        "t": 165.5,
+        "db": -30.3
+      }
+    ]
+  },
+  "analysis": {
+    "method": "In-browser DSP: autocorrelation tempo, Krumhansl-Schmuckler key, ITU-R BS.1770-4 loudness. BPM and key are estimates.",
+    "tool": "SnipSound Audio-to-JSON",
+    "url": "https://snipsound.com/tools/audio-to-json/"
+  }
+}

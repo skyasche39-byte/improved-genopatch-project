@@ -1,0 +1,103 @@
+{
+  "file": {
+    "name": "1-12. Dry Hands.mp3",
+    "format": "mp3",
+    "sizeBytes": 1834551,
+    "approxBitrateKbps": 214
+  },
+  "audio": {
+    "durationSeconds": 68.52,
+    "durationFormatted": "1:09",
+    "sampleRateHz": 48000,
+    "channels": 2
+  },
+  "tempo": {
+    "bpm": 144
+  },
+  "key": {
+    "root": "F#",
+    "scale": "minor",
+    "name": "F# minor",
+    "camelot": "11A",
+    "confidence": 0.86
+  },
+  "loudness": {
+    "integratedLUFS": -15,
+    "peakDbFS": 0
+  },
+  "structure": {
+    "segmentSeconds": 4.28,
+    "note": "Coarse RMS loudness (dBFS) per time segment from start to end — use it to infer arrangement: quiet intros, builds, drops, outros.",
+    "energyTimeline": [
+      {
+        "t": 0,
+        "db": -33.4
+      },
+      {
+        "t": 4.3,
+        "db": -37.7
+      },
+      {
+        "t": 8.6,
+        "db": -36.4
+      },
+      {
+        "t": 12.8,
+        "db": -38.6
+      },
+      {
+        "t": 17.1,
+        "db": -23.3
+      },
+      {
+        "t": 21.4,
+        "db": -22.7
+      },
+      {
+        "t": 25.7,
+        "db": -23.2
+      },
+      {
+        "t": 30,
+        "db": -19.6
+      },
+      {
+        "t": 34.3,
+        "db": -19.9
+      },
+      {
+        "t": 38.5,
+        "db": -13.8
+      },
+      {
+        "t": 42.8,
+        "db": -20.4
+      },
+      {
+        "t": 47.1,
+        "db": -13.6
+      },
+      {
+        "t": 51.4,
+        "db": -26.6
+      },
+      {
+        "t": 55.7,
+        "db": -21.1
+      },
+      {
+        "t": 60,
+        "db": -27.7
+      },
+      {
+        "t": 64.2,
+        "db": -43.8
+      }
+    ]
+  },
+  "analysis": {
+    "method": "In-browser DSP: autocorrelation tempo, Krumhansl-Schmuckler key, ITU-R BS.1770-4 loudness. BPM and key are estimates.",
+    "tool": "SnipSound Audio-to-JSON",
+    "url": "https://snipsound.com/tools/audio-to-json/"
+  }
+}

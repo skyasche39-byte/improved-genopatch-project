@@ -1,0 +1,2034 @@
+{
+  "n_genes": 240,
+  "fitness_mse": 0.01326626984660381,
+  "elapsed_s": 74.18124532699585,
+  "evaluations": 1628,
+  "duration_s": 1.25,
+  "render_sr": 44100,
+  "genes": [
+    0.9785615916353034,
+    0.6837862439167303,
+    0.5678920165331915,
+    0.9440593786768636,
+    0.6896677808982439,
+    0.2838457822460605,
+    0.036511312109082865,
+    0.5515750068374464,
+    0.35264348799097656,
+    0.3135760025914503,
+    0.5686604950967119,
+    0.7733686194383751,
+    0.3170178856335768,
+    0.6282554846560606,
+    0.6345646254815323,
+    0.3555188895639601,
+    0.4959541731001964,
+    0.6009901863735244,
+    0.44688162689060273,
+    0.005763609118676978,
+    0.6608417670164329,
+    0.5966159767240246,
+    0.3408781658742803,
+    0.49896283480113984,
+    0.07834638640100532,
+    0.0733749300082261,
+    0.06890642007419065,
+    0.6948974193191617,
+    0.2532470204530428,
+    0.9892100067181856,
+    0.6438414299191583,
+    0.7529350308128755,
+    0.4839524882549775,
+    0.7085267006693946,
+    0.39837713627080945,
+    0.7268648303938297,
+    0.05700458832480704,
+    0.5117442183872268,
+    0.43396281402811265,
+    0.2979695553925385,
+    0.27278498639120224,
+    0.5940427393773249,
+    1.0,
+    0.9525496209490337,
+    0.9944901570069964,
+    0.8207140403658791,
+    0.9015616804162724,
+    0.5050510137705579,
+    0.43942296727551616,
+    0.5502682032555732,
+    0.8112625756042722,
+    0.3020877950950939,
+    0.7761405217954163,
+    0.4907824360591691,
+    0.024398438447077144,
+    0.5875021803738694,
+    0.391914794806917,
+    0.9629593032260115,
+    0.0,
+    0.5300357704374866,
+    0.43221931278367104,
+    0.1891535165608626,
+    0.3442422439998197,
+    0.39920874909869003,
+    0.505179792632661,
+    0.34209094651598854,
+    0.303194096782413,
+    0.9079502057324138,
+    0.21730985687136478,
+    0.792117532397367,
+    0.3690376328420877,
+    0.14820395177251683,
+    0.1468145800442146,
+    0.4163671696057009,
+    0.40260312438131596,
+    0.6028763346342388,
+    0.058162606299640845,
+    0.2586437679889051,
+    0.004077905603869794,
+    0.4156486715219445,
+    0.926331333763263,
+    0.39667007664790777,
+    0.5075961433810867,
+    0.8890615229760839,
+    0.8968610705335618,
+    0.8589490365269304,
+    0.9796635061088842,
+    0.2882611986884121,
+    0.38824957808851657,
+    0.9712179712407469,
+    0.31806810177856043,
+    0.08767257885352006,
+    0.22377539345303338,
+    0.43366991242846953,
+    0.6187048923400424,
+    0.6822247540526801,
+    0.0,
+    0.550044998226086,
+    0.11580197598028566,
+    0.19396455736966625,
+    0.7524790267897454,
+    0.679125934605333,
+    0.5183996739475722,
+    0.7897575141615191,
+    0.9188359039150568,
+    0.05533807108153351,
+    0.7427239220538236,
+    0.7508547096464517,
+    0.7131036893171213,
+    0.5558370266220863,
+    0.5183126574224004,
+    0.36054794418600367,
+    0.3614872221524712,
+    0.13668658262360586,
+    0.34807820567999537,
+    0.7995966041743978,
+    0.27821338456863065,
+    0.02119341289953103,
+    0.014455073670796527,
+    0.20047148594917838,
+    0.08791122210144689,
+    0.5160389650790569,
+    0.4176315337031652,
+    0.7065440092099964,
+    0.2822792518002052,
+    0.5079867957343085,
+    0.8573862145010308,
+    0.16777135643060517,
+    0.3097477033560679,
+    0.38987096202116617,
+    0.5753916445348695,
+    0.38369540334970653,
+    1.0,
+    0.6179371348394312,
+    0.36451545889412673,
+    0.5845436991624947,
+    0.7967862619153654,
+    0.7334233656789803,
+    0.8734101556509122,
+    0.1336143169502278,
+    0.7901571570259078,
+    0.9851512219433312,
+    0.8966474804422496,
+    0.9190913789020277,
+    0.9239678065066864,
+    0.35127654894829563,
+    0.21541920271998544,
+    0.3639254517723534,
+    0.961507432907624,
+    0.2268578898297689,
+    0.6296764534502435,
+    0.9226273787149029,
+    0.7612994521140944,
+    0.3945536924100527,
+    0.7640305815401662,
+    0.6560044440971442,
+    0.5653769247292378,
+    0.9877014502403901,
+    0.6212991740657057,
+    0.7626771040957891,
+    0.6225018149075561,
+    0.34112338541557474,
+    0.5592546387183271,
+    0.3822347845031997,
+    0.9662735728411898,
+    0.20465197244015332,
+    0.8279102453393716,
+    0.0003632305607905329,
+    0.6995082100697418,
+    0.5196492587364787,
+    0.5422262675360443,
+    0.36745858636513745,
+    0.02949868099185753,
+    0.7165800568378973,
+    0.7194661955119027,
+    0.05339538958590796,
+    0.17309566291492404,
+    0.5541227132155168,
+    0.22212161806686492,
+    0.18143934036111925,
+    0.6822506361147709,
+    0.1291451373895284,
+    0.5212140901749406,
+    0.34051839493953906,
+    0.4250739043638767,
+    0.7252622274046807,
+    0.0,
+    0.20579548675711817,
+    0.40595088633225795,
+    0.5789604760165232,
+    0.8513297774070437,
+    0.6340785997968809,
+    0.08236788670017064,
+    0.5839793010781202,
+    0.6306754960440819,
+    0.2515346238022892,
+    0.6297982444383584,
+    0.5934145180121758,
+    0.7051969725775795,
+    0.3910924325189176,
+    0.41023706991870834,
+    0.9159529276223514,
+    0.2921634755639916,
+    0.8228202237168075,
+    0.12349125872397183,
+    0.0929225047108769,
+    0.0,
+    0.3648045392715946,
+    0.1110868829388987,
+    0.35491140861445564,
+    0.010202640889288577,
+    0.3780778190242244,
+    0.9356494158753773,
+    0.06869807786605536,
+    0.44682557870094175,
+    0.5237504159637097,
+    0.7785065790873937,
+    0.619384960302762,
+    0.5879994158379851,
+    0.03987512885556767,
+    0.5862648659610987,
+    0.00634274965238658,
+    0.9567893348879547,
+    0.33842390270645983,
+    0.9979724505315088,
+    0.4876805959863556,
+    0.811450835835446,
+    0.6902841126718088,
+    0.8291897234650232,
+    0.44128375537129966,
+    0.654471071637535,
+    0.8670882850294162,
+    1.0,
+    0.23273188153905175,
+    0.35330735266601704,
+    0.9004096421607726,
+    0.818431096079687,
+    0.13058623640308925,
+    0.4387156934410162,
+    0.15166585475383412
+  ],
+  "named": {
+    "layer1_osc1_wave": 0.9785615916353034,
+    "layer1_osc1_freq": 0.6837862439167303,
+    "layer1_osc1_gain": 0.5678920165331915,
+    "layer1_osc2_wave": 0.9440593786768636,
+    "layer1_osc2_ratio": 0.6896677808982439,
+    "layer1_osc2_gain": 0.2838457822460605,
+    "layer1_fm_index": 0.036511312109082865,
+    "layer1_fm_feedback": 0.5515750068374464,
+    "layer1_mod_ratio": 0.35264348799097656,
+    "layer1_mod_wave": 0.3135760025914503,
+    "layer1_detune": 0.5686604950967119,
+    "layer1_sub_gain": 0.7733686194383751,
+    "layer1_noise_gain": 0.3170178856335768,
+    "layer1_osc_phase": 0.6282554846560606,
+    "layer1_osc_mix": 0.6345646254815323,
+    "layer1_unison_detune": 0.3555188895639601,
+    "layer1_amp_attack": 0.4959541731001964,
+    "layer1_amp_decay": 0.6009901863735244,
+    "layer1_amp_sustain": 0.44688162689060273,
+    "layer1_amp_release": 0.005763609118676978,
+    "layer1_mod_attack": 0.6608417670164329,
+    "layer1_mod_decay": 0.5966159767240246,
+    "layer1_mod_sustain": 0.3408781658742803,
+    "layer1_mod_release": 0.49896283480113984,
+    "layer1_amp_level": 0.07834638640100532,
+    "layer1_mod_to_pitch": 0.0733749300082261,
+    "layer1_mod_to_fm": 0.06890642007419065,
+    "layer1_mod_to_filter": 0.6948974193191617,
+    "layer1_cutoff": 0.2532470204530428,
+    "layer1_resonance": 0.9892100067181856,
+    "layer1_filter_env_amount": 0.6438414299191583,
+    "layer1_filter_mode": 0.7529350308128755,
+    "layer1_filter_drive": 0.4839524882549775,
+    "layer1_filter_key_track": 0.7085267006693946,
+    "layer1_lfo_rate": 0.39837713627080945,
+    "layer1_lfo_to_pitch": 0.7268648303938297,
+    "layer1_lfo_to_filter": 0.05700458832480704,
+    "layer1_lfo_wave": 0.5117442183872268,
+    "layer1_delay_time": 0.43396281402811265,
+    "layer1_delay_feedback": 0.2979695553925385,
+    "layer1_delay_mix": 0.27278498639120224,
+    "layer1_reverb_mix": 0.5940427393773249,
+    "layer1_reverb_decay": 1.0,
+    "layer1_pan": 0.9525496209490337,
+    "layer1_chorus_mix": 0.9944901570069964,
+    "layer1_saturation": 0.8207140403658791,
+    "layer1_output_gain": 0.9015616804162724,
+    "layer1_brightness": 0.5050510137705579,
+    "layer2_osc1_wave": 0.43942296727551616,
+    "layer2_osc1_freq": 0.5502682032555732,
+    "layer2_osc1_gain": 0.8112625756042722,
+    "layer2_osc2_wave": 0.3020877950950939,
+    "layer2_osc2_ratio": 0.7761405217954163,
+    "layer2_osc2_gain": 0.4907824360591691,
+    "layer2_fm_index": 0.024398438447077144,
+    "layer2_fm_feedback": 0.5875021803738694,
+    "layer2_mod_ratio": 0.391914794806917,
+    "layer2_mod_wave": 0.9629593032260115,
+    "layer2_detune": 0.0,
+    "layer2_sub_gain": 0.5300357704374866,
+    "layer2_noise_gain": 0.43221931278367104,
+    "layer2_osc_phase": 0.1891535165608626,
+    "layer2_osc_mix": 0.3442422439998197,
+    "layer2_unison_detune": 0.39920874909869003,
+    "layer2_amp_attack": 0.505179792632661,
+    "layer2_amp_decay": 0.34209094651598854,
+    "layer2_amp_sustain": 0.303194096782413,
+    "layer2_amp_release": 0.9079502057324138,
+    "layer2_mod_attack": 0.21730985687136478,
+    "layer2_mod_decay": 0.792117532397367,
+    "layer2_mod_sustain": 0.3690376328420877,
+    "layer2_mod_release": 0.14820395177251683,
+    "layer2_amp_level": 0.1468145800442146,
+    "layer2_mod_to_pitch": 0.4163671696057009,
+    "layer2_mod_to_fm": 0.40260312438131596,
+    "layer2_mod_to_filter": 0.6028763346342388,
+    "layer2_cutoff": 0.058162606299640845,
+    "layer2_resonance": 0.2586437679889051,
+    "layer2_filter_env_amount": 0.004077905603869794,
+    "layer2_filter_mode": 0.4156486715219445,
+    "layer2_filter_drive": 0.926331333763263,
+    "layer2_filter_key_track": 0.39667007664790777,
+    "layer2_lfo_rate": 0.5075961433810867,
+    "layer2_lfo_to_pitch": 0.8890615229760839,
+    "layer2_lfo_to_filter": 0.8968610705335618,
+    "layer2_lfo_wave": 0.8589490365269304,
+    "layer2_delay_time": 0.9796635061088842,
+    "layer2_delay_feedback": 0.2882611986884121,
+    "layer2_delay_mix": 0.38824957808851657,
+    "layer2_reverb_mix": 0.9712179712407469,
+    "layer2_reverb_decay": 0.31806810177856043,
+    "layer2_pan": 0.08767257885352006,
+    "layer2_chorus_mix": 0.22377539345303338,
+    "layer2_saturation": 0.43366991242846953,
+    "layer2_output_gain": 0.6187048923400424,
+    "layer2_brightness": 0.6822247540526801,
+    "layer3_osc1_wave": 0.0,
+    "layer3_osc1_freq": 0.550044998226086,
+    "layer3_osc1_gain": 0.11580197598028566,
+    "layer3_osc2_wave": 0.19396455736966625,
+    "layer3_osc2_ratio": 0.7524790267897454,
+    "layer3_osc2_gain": 0.679125934605333,
+    "layer3_fm_index": 0.5183996739475722,
+    "layer3_fm_feedback": 0.7897575141615191,
+    "layer3_mod_ratio": 0.9188359039150568,
+    "layer3_mod_wave": 0.05533807108153351,
+    "layer3_detune": 0.7427239220538236,
+    "layer3_sub_gain": 0.7508547096464517,
+    "layer3_noise_gain": 0.7131036893171213,
+    "layer3_osc_phase": 0.5558370266220863,
+    "layer3_osc_mix": 0.5183126574224004,
+    "layer3_unison_detune": 0.36054794418600367,
+    "layer3_amp_attack": 0.3614872221524712,
+    "layer3_amp_decay": 0.13668658262360586,
+    "layer3_amp_sustain": 0.34807820567999537,
+    "layer3_amp_release": 0.7995966041743978,
+    "layer3_mod_attack": 0.27821338456863065,
+    "layer3_mod_decay": 0.02119341289953103,
+    "layer3_mod_sustain": 0.014455073670796527,
+    "layer3_mod_release": 0.20047148594917838,
+    "layer3_amp_level": 0.08791122210144689,
+    "layer3_mod_to_pitch": 0.5160389650790569,
+    "layer3_mod_to_fm": 0.4176315337031652,
+    "layer3_mod_to_filter": 0.7065440092099964,
+    "layer3_cutoff": 0.2822792518002052,
+    "layer3_resonance": 0.5079867957343085,
+    "layer3_filter_env_amount": 0.8573862145010308,
+    "layer3_filter_mode": 0.16777135643060517,
+    "layer3_filter_drive": 0.3097477033560679,
+    "layer3_filter_key_track": 0.38987096202116617,
+    "layer3_lfo_rate": 0.5753916445348695,
+    "layer3_lfo_to_pitch": 0.38369540334970653,
+    "layer3_lfo_to_filter": 1.0,
+    "layer3_lfo_wave": 0.6179371348394312,
+    "layer3_delay_time": 0.36451545889412673,
+    "layer3_delay_feedback": 0.5845436991624947,
+    "layer3_delay_mix": 0.7967862619153654,
+    "layer3_reverb_mix": 0.7334233656789803,
+    "layer3_reverb_decay": 0.8734101556509122,
+    "layer3_pan": 0.1336143169502278,
+    "layer3_chorus_mix": 0.7901571570259078,
+    "layer3_saturation": 0.9851512219433312,
+    "layer3_output_gain": 0.8966474804422496,
+    "layer3_brightness": 0.9190913789020277,
+    "layer4_osc1_wave": 0.9239678065066864,
+    "layer4_osc1_freq": 0.35127654894829563,
+    "layer4_osc1_gain": 0.21541920271998544,
+    "layer4_osc2_wave": 0.3639254517723534,
+    "layer4_osc2_ratio": 0.961507432907624,
+    "layer4_osc2_gain": 0.2268578898297689,
+    "layer4_fm_index": 0.6296764534502435,
+    "layer4_fm_feedback": 0.9226273787149029,
+    "layer4_mod_ratio": 0.7612994521140944,
+    "layer4_mod_wave": 0.3945536924100527,
+    "layer4_detune": 0.7640305815401662,
+    "layer4_sub_gain": 0.6560044440971442,
+    "layer4_noise_gain": 0.5653769247292378,
+    "layer4_osc_phase": 0.9877014502403901,
+    "layer4_osc_mix": 0.6212991740657057,
+    "layer4_unison_detune": 0.7626771040957891,
+    "layer4_amp_attack": 0.6225018149075561,
+    "layer4_amp_decay": 0.34112338541557474,
+    "layer4_amp_sustain": 0.5592546387183271,
+    "layer4_amp_release": 0.3822347845031997,
+    "layer4_mod_attack": 0.9662735728411898,
+    "layer4_mod_decay": 0.20465197244015332,
+    "layer4_mod_sustain": 0.8279102453393716,
+    "layer4_mod_release": 0.0003632305607905329,
+    "layer4_amp_level": 0.6995082100697418,
+    "layer4_mod_to_pitch": 0.5196492587364787,
+    "layer4_mod_to_fm": 0.5422262675360443,
+    "layer4_mod_to_filter": 0.36745858636513745,
+    "layer4_cutoff": 0.02949868099185753,
+    "layer4_resonance": 0.7165800568378973,
+    "layer4_filter_env_amount": 0.7194661955119027,
+    "layer4_filter_mode": 0.05339538958590796,
+    "layer4_filter_drive": 0.17309566291492404,
+    "layer4_filter_key_track": 0.5541227132155168,
+    "layer4_lfo_rate": 0.22212161806686492,
+    "layer4_lfo_to_pitch": 0.18143934036111925,
+    "layer4_lfo_to_filter": 0.6822506361147709,
+    "layer4_lfo_wave": 0.1291451373895284,
+    "layer4_delay_time": 0.5212140901749406,
+    "layer4_delay_feedback": 0.34051839493953906,
+    "layer4_delay_mix": 0.4250739043638767,
+    "layer4_reverb_mix": 0.7252622274046807,
+    "layer4_reverb_decay": 0.0,
+    "layer4_pan": 0.20579548675711817,
+    "layer4_chorus_mix": 0.40595088633225795,
+    "layer4_saturation": 0.5789604760165232,
+    "layer4_output_gain": 0.8513297774070437,
+    "layer4_brightness": 0.6340785997968809,
+    "layer5_osc1_wave": 0.08236788670017064,
+    "layer5_osc1_freq": 0.5839793010781202,
+    "layer5_osc1_gain": 0.6306754960440819,
+    "layer5_osc2_wave": 0.2515346238022892,
+    "layer5_osc2_ratio": 0.6297982444383584,
+    "layer5_osc2_gain": 0.5934145180121758,
+    "layer5_fm_index": 0.7051969725775795,
+    "layer5_fm_feedback": 0.3910924325189176,
+    "layer5_mod_ratio": 0.41023706991870834,
+    "layer5_mod_wave": 0.9159529276223514,
+    "layer5_detune": 0.2921634755639916,
+    "layer5_sub_gain": 0.8228202237168075,
+    "layer5_noise_gain": 0.12349125872397183,
+    "layer5_osc_phase": 0.0929225047108769,
+    "layer5_osc_mix": 0.0,
+    "layer5_unison_detune": 0.3648045392715946,
+    "layer5_amp_attack": 0.1110868829388987,
+    "layer5_amp_decay": 0.35491140861445564,
+    "layer5_amp_sustain": 0.010202640889288577,
+    "layer5_amp_release": 0.3780778190242244,
+    "layer5_mod_attack": 0.9356494158753773,
+    "layer5_mod_decay": 0.06869807786605536,
+    "layer5_mod_sustain": 0.44682557870094175,
+    "layer5_mod_release": 0.5237504159637097,
+    "layer5_amp_level": 0.7785065790873937,
+    "layer5_mod_to_pitch": 0.619384960302762,
+    "layer5_mod_to_fm": 0.5879994158379851,
+    "layer5_mod_to_filter": 0.03987512885556767,
+    "layer5_cutoff": 0.5862648659610987,
+    "layer5_resonance": 0.00634274965238658,
+    "layer5_filter_env_amount": 0.9567893348879547,
+    "layer5_filter_mode": 0.33842390270645983,
+    "layer5_filter_drive": 0.9979724505315088,
+    "layer5_filter_key_track": 0.4876805959863556,
+    "layer5_lfo_rate": 0.811450835835446,
+    "layer5_lfo_to_pitch": 0.6902841126718088,
+    "layer5_lfo_to_filter": 0.8291897234650232,
+    "layer5_lfo_wave": 0.44128375537129966,
+    "layer5_delay_time": 0.654471071637535,
+    "layer5_delay_feedback": 0.8670882850294162,
+    "layer5_delay_mix": 1.0,
+    "layer5_reverb_mix": 0.23273188153905175,
+    "layer5_reverb_decay": 0.35330735266601704,
+    "layer5_pan": 0.9004096421607726,
+    "layer5_chorus_mix": 0.818431096079687,
+    "layer5_saturation": 0.13058623640308925,
+    "layer5_output_gain": 0.4387156934410162,
+    "layer5_brightness": 0.15166585475383412
+  },
+  "layout": [
+    {
+      "name": "layer1_osc1_wave",
+      "group": "layer1_osc",
+      "desc": "Sine \u2192 saw \u2192 square morph"
+    },
+    {
+      "name": "layer1_osc1_freq",
+      "group": "layer1_osc",
+      "desc": "Carrier frequency (log 40\u20131600 Hz)"
+    },
+    {
+      "name": "layer1_osc1_gain",
+      "group": "layer1_osc",
+      "desc": "Carrier amplitude"
+    },
+    {
+      "name": "layer1_osc2_wave",
+      "group": "layer1_osc",
+      "desc": "Second oscillator waveform morph"
+    },
+    {
+      "name": "layer1_osc2_ratio",
+      "group": "layer1_osc",
+      "desc": "Osc2 frequency ratio vs osc1"
+    },
+    {
+      "name": "layer1_osc2_gain",
+      "group": "layer1_osc",
+      "desc": "Osc2 amplitude"
+    },
+    {
+      "name": "layer1_fm_index",
+      "group": "layer1_osc",
+      "desc": "FM modulation index"
+    },
+    {
+      "name": "layer1_fm_feedback",
+      "group": "layer1_osc",
+      "desc": "FM feedback amount"
+    },
+    {
+      "name": "layer1_mod_ratio",
+      "group": "layer1_osc",
+      "desc": "Modulator / carrier ratio"
+    },
+    {
+      "name": "layer1_mod_wave",
+      "group": "layer1_osc",
+      "desc": "Modulator waveform morph"
+    },
+    {
+      "name": "layer1_detune",
+      "group": "layer1_osc",
+      "desc": "Osc2 cents-style detune"
+    },
+    {
+      "name": "layer1_sub_gain",
+      "group": "layer1_osc",
+      "desc": "Sub oscillator (osc1 / 2)"
+    },
+    {
+      "name": "layer1_noise_gain",
+      "group": "layer1_osc",
+      "desc": "White-noise mix"
+    },
+    {
+      "name": "layer1_osc_phase",
+      "group": "layer1_osc",
+      "desc": "Oscillator start phase"
+    },
+    {
+      "name": "layer1_osc_mix",
+      "group": "layer1_osc",
+      "desc": "Balance osc1 vs osc2"
+    },
+    {
+      "name": "layer1_unison_detune",
+      "group": "layer1_osc",
+      "desc": "Unison voice spread"
+    },
+    {
+      "name": "layer1_amp_attack",
+      "group": "layer1_env",
+      "desc": "Amplitude attack"
+    },
+    {
+      "name": "layer1_amp_decay",
+      "group": "layer1_env",
+      "desc": "Amplitude decay"
+    },
+    {
+      "name": "layer1_amp_sustain",
+      "group": "layer1_env",
+      "desc": "Amplitude sustain level"
+    },
+    {
+      "name": "layer1_amp_release",
+      "group": "layer1_env",
+      "desc": "Amplitude release"
+    },
+    {
+      "name": "layer1_mod_attack",
+      "group": "layer1_env",
+      "desc": "Mod envelope attack"
+    },
+    {
+      "name": "layer1_mod_decay",
+      "group": "layer1_env",
+      "desc": "Mod envelope decay"
+    },
+    {
+      "name": "layer1_mod_sustain",
+      "group": "layer1_env",
+      "desc": "Mod envelope sustain"
+    },
+    {
+      "name": "layer1_mod_release",
+      "group": "layer1_env",
+      "desc": "Mod envelope release"
+    },
+    {
+      "name": "layer1_amp_level",
+      "group": "layer1_env",
+      "desc": "Patch output trim"
+    },
+    {
+      "name": "layer1_mod_to_pitch",
+      "group": "layer1_env",
+      "desc": "Mod env \u2192 pitch"
+    },
+    {
+      "name": "layer1_mod_to_fm",
+      "group": "layer1_env",
+      "desc": "Mod env \u2192 FM index"
+    },
+    {
+      "name": "layer1_mod_to_filter",
+      "group": "layer1_env",
+      "desc": "Mod env \u2192 filter cutoff"
+    },
+    {
+      "name": "layer1_cutoff",
+      "group": "layer1_filter",
+      "desc": "Filter cutoff (log)"
+    },
+    {
+      "name": "layer1_resonance",
+      "group": "layer1_filter",
+      "desc": "Filter Q"
+    },
+    {
+      "name": "layer1_filter_env_amount",
+      "group": "layer1_filter",
+      "desc": "Filter ADSR depth"
+    },
+    {
+      "name": "layer1_filter_mode",
+      "group": "layer1_filter",
+      "desc": "LP / BP / HP mix"
+    },
+    {
+      "name": "layer1_filter_drive",
+      "group": "layer1_filter",
+      "desc": "Pre-filter saturator"
+    },
+    {
+      "name": "layer1_filter_key_track",
+      "group": "layer1_filter",
+      "desc": "Cutoff follows osc1"
+    },
+    {
+      "name": "layer1_lfo_rate",
+      "group": "layer1_lfo",
+      "desc": "LFO rate"
+    },
+    {
+      "name": "layer1_lfo_to_pitch",
+      "group": "layer1_lfo",
+      "desc": "LFO \u2192 pitch"
+    },
+    {
+      "name": "layer1_lfo_to_filter",
+      "group": "layer1_lfo",
+      "desc": "LFO \u2192 cutoff"
+    },
+    {
+      "name": "layer1_lfo_wave",
+      "group": "layer1_lfo",
+      "desc": "LFO sine \u2192 triangle \u2192 square"
+    },
+    {
+      "name": "layer1_delay_time",
+      "group": "layer1_fx",
+      "desc": "Delay time"
+    },
+    {
+      "name": "layer1_delay_feedback",
+      "group": "layer1_fx",
+      "desc": "Delay feedback"
+    },
+    {
+      "name": "layer1_delay_mix",
+      "group": "layer1_fx",
+      "desc": "Delay wet mix"
+    },
+    {
+      "name": "layer1_reverb_mix",
+      "group": "layer1_fx",
+      "desc": "Comb-reverb wet mix"
+    },
+    {
+      "name": "layer1_reverb_decay",
+      "group": "layer1_fx",
+      "desc": "Comb-reverb decay"
+    },
+    {
+      "name": "layer1_pan",
+      "group": "layer1_fx",
+      "desc": "Stereo pan"
+    },
+    {
+      "name": "layer1_chorus_mix",
+      "group": "layer1_fx",
+      "desc": "Detuned chorus mix"
+    },
+    {
+      "name": "layer1_saturation",
+      "group": "layer1_fx",
+      "desc": "Output tanh drive"
+    },
+    {
+      "name": "layer1_output_gain",
+      "group": "layer1_fx",
+      "desc": "Final gain"
+    },
+    {
+      "name": "layer1_brightness",
+      "group": "layer1_fx",
+      "desc": "Spectral tilt EQ"
+    },
+    {
+      "name": "layer2_osc1_wave",
+      "group": "layer2_osc",
+      "desc": "Sine \u2192 saw \u2192 square morph"
+    },
+    {
+      "name": "layer2_osc1_freq",
+      "group": "layer2_osc",
+      "desc": "Carrier frequency (log 40\u20131600 Hz)"
+    },
+    {
+      "name": "layer2_osc1_gain",
+      "group": "layer2_osc",
+      "desc": "Carrier amplitude"
+    },
+    {
+      "name": "layer2_osc2_wave",
+      "group": "layer2_osc",
+      "desc": "Second oscillator waveform morph"
+    },
+    {
+      "name": "layer2_osc2_ratio",
+      "group": "layer2_osc",
+      "desc": "Osc2 frequency ratio vs osc1"
+    },
+    {
+      "name": "layer2_osc2_gain",
+      "group": "layer2_osc",
+      "desc": "Osc2 amplitude"
+    },
+    {
+      "name": "layer2_fm_index",
+      "group": "layer2_osc",
+      "desc": "FM modulation index"
+    },
+    {
+      "name": "layer2_fm_feedback",
+      "group": "layer2_osc",
+      "desc": "FM feedback amount"
+    },
+    {
+      "name": "layer2_mod_ratio",
+      "group": "layer2_osc",
+      "desc": "Modulator / carrier ratio"
+    },
+    {
+      "name": "layer2_mod_wave",
+      "group": "layer2_osc",
+      "desc": "Modulator waveform morph"
+    },
+    {
+      "name": "layer2_detune",
+      "group": "layer2_osc",
+      "desc": "Osc2 cents-style detune"
+    },
+    {
+      "name": "layer2_sub_gain",
+      "group": "layer2_osc",
+      "desc": "Sub oscillator (osc1 / 2)"
+    },
+    {
+      "name": "layer2_noise_gain",
+      "group": "layer2_osc",
+      "desc": "White-noise mix"
+    },
+    {
+      "name": "layer2_osc_phase",
+      "group": "layer2_osc",
+      "desc": "Oscillator start phase"
+    },
+    {
+      "name": "layer2_osc_mix",
+      "group": "layer2_osc",
+      "desc": "Balance osc1 vs osc2"
+    },
+    {
+      "name": "layer2_unison_detune",
+      "group": "layer2_osc",
+      "desc": "Unison voice spread"
+    },
+    {
+      "name": "layer2_amp_attack",
+      "group": "layer2_env",
+      "desc": "Amplitude attack"
+    },
+    {
+      "name": "layer2_amp_decay",
+      "group": "layer2_env",
+      "desc": "Amplitude decay"
+    },
+    {
+      "name": "layer2_amp_sustain",
+      "group": "layer2_env",
+      "desc": "Amplitude sustain level"
+    },
+    {
+      "name": "layer2_amp_release",
+      "group": "layer2_env",
+      "desc": "Amplitude release"
+    },
+    {
+      "name": "layer2_mod_attack",
+      "group": "layer2_env",
+      "desc": "Mod envelope attack"
+    },
+    {
+      "name": "layer2_mod_decay",
+      "group": "layer2_env",
+      "desc": "Mod envelope decay"
+    },
+    {
+      "name": "layer2_mod_sustain",
+      "group": "layer2_env",
+      "desc": "Mod envelope sustain"
+    },
+    {
+      "name": "layer2_mod_release",
+      "group": "layer2_env",
+      "desc": "Mod envelope release"
+    },
+    {
+      "name": "layer2_amp_level",
+      "group": "layer2_env",
+      "desc": "Patch output trim"
+    },
+    {
+      "name": "layer2_mod_to_pitch",
+      "group": "layer2_env",
+      "desc": "Mod env \u2192 pitch"
+    },
+    {
+      "name": "layer2_mod_to_fm",
+      "group": "layer2_env",
+      "desc": "Mod env \u2192 FM index"
+    },
+    {
+      "name": "layer2_mod_to_filter",
+      "group": "layer2_env",
+      "desc": "Mod env \u2192 filter cutoff"
+    },
+    {
+      "name": "layer2_cutoff",
+      "group": "layer2_filter",
+      "desc": "Filter cutoff (log)"
+    },
+    {
+      "name": "layer2_resonance",
+      "group": "layer2_filter",
+      "desc": "Filter Q"
+    },
+    {
+      "name": "layer2_filter_env_amount",
+      "group": "layer2_filter",
+      "desc": "Filter ADSR depth"
+    },
+    {
+      "name": "layer2_filter_mode",
+      "group": "layer2_filter",
+      "desc": "LP / BP / HP mix"
+    },
+    {
+      "name": "layer2_filter_drive",
+      "group": "layer2_filter",
+      "desc": "Pre-filter saturator"
+    },
+    {
+      "name": "layer2_filter_key_track",
+      "group": "layer2_filter",
+      "desc": "Cutoff follows osc1"
+    },
+    {
+      "name": "layer2_lfo_rate",
+      "group": "layer2_lfo",
+      "desc": "LFO rate"
+    },
+    {
+      "name": "layer2_lfo_to_pitch",
+      "group": "layer2_lfo",
+      "desc": "LFO \u2192 pitch"
+    },
+    {
+      "name": "layer2_lfo_to_filter",
+      "group": "layer2_lfo",
+      "desc": "LFO \u2192 cutoff"
+    },
+    {
+      "name": "layer2_lfo_wave",
+      "group": "layer2_lfo",
+      "desc": "LFO sine \u2192 triangle \u2192 square"
+    },
+    {
+      "name": "layer2_delay_time",
+      "group": "layer2_fx",
+      "desc": "Delay time"
+    },
+    {
+      "name": "layer2_delay_feedback",
+      "group": "layer2_fx",
+      "desc": "Delay feedback"
+    },
+    {
+      "name": "layer2_delay_mix",
+      "group": "layer2_fx",
+      "desc": "Delay wet mix"
+    },
+    {
+      "name": "layer2_reverb_mix",
+      "group": "layer2_fx",
+      "desc": "Comb-reverb wet mix"
+    },
+    {
+      "name": "layer2_reverb_decay",
+      "group": "layer2_fx",
+      "desc": "Comb-reverb decay"
+    },
+    {
+      "name": "layer2_pan",
+      "group": "layer2_fx",
+      "desc": "Stereo pan"
+    },
+    {
+      "name": "layer2_chorus_mix",
+      "group": "layer2_fx",
+      "desc": "Detuned chorus mix"
+    },
+    {
+      "name": "layer2_saturation",
+      "group": "layer2_fx",
+      "desc": "Output tanh drive"
+    },
+    {
+      "name": "layer2_output_gain",
+      "group": "layer2_fx",
+      "desc": "Final gain"
+    },
+    {
+      "name": "layer2_brightness",
+      "group": "layer2_fx",
+      "desc": "Spectral tilt EQ"
+    },
+    {
+      "name": "layer3_osc1_wave",
+      "group": "layer3_osc",
+      "desc": "Sine \u2192 saw \u2192 square morph"
+    },
+    {
+      "name": "layer3_osc1_freq",
+      "group": "layer3_osc",
+      "desc": "Carrier frequency (log 40\u20131600 Hz)"
+    },
+    {
+      "name": "layer3_osc1_gain",
+      "group": "layer3_osc",
+      "desc": "Carrier amplitude"
+    },
+    {
+      "name": "layer3_osc2_wave",
+      "group": "layer3_osc",
+      "desc": "Second oscillator waveform morph"
+    },
+    {
+      "name": "layer3_osc2_ratio",
+      "group": "layer3_osc",
+      "desc": "Osc2 frequency ratio vs osc1"
+    },
+    {
+      "name": "layer3_osc2_gain",
+      "group": "layer3_osc",
+      "desc": "Osc2 amplitude"
+    },
+    {
+      "name": "layer3_fm_index",
+      "group": "layer3_osc",
+      "desc": "FM modulation index"
+    },
+    {
+      "name": "layer3_fm_feedback",
+      "group": "layer3_osc",
+      "desc": "FM feedback amount"
+    },
+    {
+      "name": "layer3_mod_ratio",
+      "group": "layer3_osc",
+      "desc": "Modulator / carrier ratio"
+    },
+    {
+      "name": "layer3_mod_wave",
+      "group": "layer3_osc",
+      "desc": "Modulator waveform morph"
+    },
+    {
+      "name": "layer3_detune",
+      "group": "layer3_osc",
+      "desc": "Osc2 cents-style detune"
+    },
+    {
+      "name": "layer3_sub_gain",
+      "group": "layer3_osc",
+      "desc": "Sub oscillator (osc1 / 2)"
+    },
+    {
+      "name": "layer3_noise_gain",
+      "group": "layer3_osc",
+      "desc": "White-noise mix"
+    },
+    {
+      "name": "layer3_osc_phase",
+      "group": "layer3_osc",
+      "desc": "Oscillator start phase"
+    },
+    {
+      "name": "layer3_osc_mix",
+      "group": "layer3_osc",
+      "desc": "Balance osc1 vs osc2"
+    },
+    {
+      "name": "layer3_unison_detune",
+      "group": "layer3_osc",
+      "desc": "Unison voice spread"
+    },
+    {
+      "name": "layer3_amp_attack",
+      "group": "layer3_env",
+      "desc": "Amplitude attack"
+    },
+    {
+      "name": "layer3_amp_decay",
+      "group": "layer3_env",
+      "desc": "Amplitude decay"
+    },
+    {
+      "name": "layer3_amp_sustain",
+      "group": "layer3_env",
+      "desc": "Amplitude sustain level"
+    },
+    {
+      "name": "layer3_amp_release",
+      "group": "layer3_env",
+      "desc": "Amplitude release"
+    },
+    {
+      "name": "layer3_mod_attack",
+      "group": "layer3_env",
+      "desc": "Mod envelope attack"
+    },
+    {
+      "name": "layer3_mod_decay",
+      "group": "layer3_env",
+      "desc": "Mod envelope decay"
+    },
+    {
+      "name": "layer3_mod_sustain",
+      "group": "layer3_env",
+      "desc": "Mod envelope sustain"
+    },
+    {
+      "name": "layer3_mod_release",
+      "group": "layer3_env",
+      "desc": "Mod envelope release"
+    },
+    {
+      "name": "layer3_amp_level",
+      "group": "layer3_env",
+      "desc": "Patch output trim"
+    },
+    {
+      "name": "layer3_mod_to_pitch",
+      "group": "layer3_env",
+      "desc": "Mod env \u2192 pitch"
+    },
+    {
+      "name": "layer3_mod_to_fm",
+      "group": "layer3_env",
+      "desc": "Mod env \u2192 FM index"
+    },
+    {
+      "name": "layer3_mod_to_filter",
+      "group": "layer3_env",
+      "desc": "Mod env \u2192 filter cutoff"
+    },
+    {
+      "name": "layer3_cutoff",
+      "group": "layer3_filter",
+      "desc": "Filter cutoff (log)"
+    },
+    {
+      "name": "layer3_resonance",
+      "group": "layer3_filter",
+      "desc": "Filter Q"
+    },
+    {
+      "name": "layer3_filter_env_amount",
+      "group": "layer3_filter",
+      "desc": "Filter ADSR depth"
+    },
+    {
+      "name": "layer3_filter_mode",
+      "group": "layer3_filter",
+      "desc": "LP / BP / HP mix"
+    },
+    {
+      "name": "layer3_filter_drive",
+      "group": "layer3_filter",
+      "desc": "Pre-filter saturator"
+    },
+    {
+      "name": "layer3_filter_key_track",
+      "group": "layer3_filter",
+      "desc": "Cutoff follows osc1"
+    },
+    {
+      "name": "layer3_lfo_rate",
+      "group": "layer3_lfo",
+      "desc": "LFO rate"
+    },
+    {
+      "name": "layer3_lfo_to_pitch",
+      "group": "layer3_lfo",
+      "desc": "LFO \u2192 pitch"
+    },
+    {
+      "name": "layer3_lfo_to_filter",
+      "group": "layer3_lfo",
+      "desc": "LFO \u2192 cutoff"
+    },
+    {
+      "name": "layer3_lfo_wave",
+      "group": "layer3_lfo",
+      "desc": "LFO sine \u2192 triangle \u2192 square"
+    },
+    {
+      "name": "layer3_delay_time",
+      "group": "layer3_fx",
+      "desc": "Delay time"
+    },
+    {
+      "name": "layer3_delay_feedback",
+      "group": "layer3_fx",
+      "desc": "Delay feedback"
+    },
+    {
+      "name": "layer3_delay_mix",
+      "group": "layer3_fx",
+      "desc": "Delay wet mix"
+    },
+    {
+      "name": "layer3_reverb_mix",
+      "group": "layer3_fx",
+      "desc": "Comb-reverb wet mix"
+    },
+    {
+      "name": "layer3_reverb_decay",
+      "group": "layer3_fx",
+      "desc": "Comb-reverb decay"
+    },
+    {
+      "name": "layer3_pan",
+      "group": "layer3_fx",
+      "desc": "Stereo pan"
+    },
+    {
+      "name": "layer3_chorus_mix",
+      "group": "layer3_fx",
+      "desc": "Detuned chorus mix"
+    },
+    {
+      "name": "layer3_saturation",
+      "group": "layer3_fx",
+      "desc": "Output tanh drive"
+    },
+    {
+      "name": "layer3_output_gain",
+      "group": "layer3_fx",
+      "desc": "Final gain"
+    },
+    {
+      "name": "layer3_brightness",
+      "group": "layer3_fx",
+      "desc": "Spectral tilt EQ"
+    },
+    {
+      "name": "layer4_osc1_wave",
+      "group": "layer4_osc",
+      "desc": "Sine \u2192 saw \u2192 square morph"
+    },
+    {
+      "name": "layer4_osc1_freq",
+      "group": "layer4_osc",
+      "desc": "Carrier frequency (log 40\u20131600 Hz)"
+    },
+    {
+      "name": "layer4_osc1_gain",
+      "group": "layer4_osc",
+      "desc": "Carrier amplitude"
+    },
+    {
+      "name": "layer4_osc2_wave",
+      "group": "layer4_osc",
+      "desc": "Second oscillator waveform morph"
+    },
+    {
+      "name": "layer4_osc2_ratio",
+      "group": "layer4_osc",
+      "desc": "Osc2 frequency ratio vs osc1"
+    },
+    {
+      "name": "layer4_osc2_gain",
+      "group": "layer4_osc",
+      "desc": "Osc2 amplitude"
+    },
+    {
+      "name": "layer4_fm_index",
+      "group": "layer4_osc",
+      "desc": "FM modulation index"
+    },
+    {
+      "name": "layer4_fm_feedback",
+      "group": "layer4_osc",
+      "desc": "FM feedback amount"
+    },
+    {
+      "name": "layer4_mod_ratio",
+      "group": "layer4_osc",
+      "desc": "Modulator / carrier ratio"
+    },
+    {
+      "name": "layer4_mod_wave",
+      "group": "layer4_osc",
+      "desc": "Modulator waveform morph"
+    },
+    {
+      "name": "layer4_detune",
+      "group": "layer4_osc",
+      "desc": "Osc2 cents-style detune"
+    },
+    {
+      "name": "layer4_sub_gain",
+      "group": "layer4_osc",
+      "desc": "Sub oscillator (osc1 / 2)"
+    },
+    {
+      "name": "layer4_noise_gain",
+      "group": "layer4_osc",
+      "desc": "White-noise mix"
+    },
+    {
+      "name": "layer4_osc_phase",
+      "group": "layer4_osc",
+      "desc": "Oscillator start phase"
+    },
+    {
+      "name": "layer4_osc_mix",
+      "group": "layer4_osc",
+      "desc": "Balance osc1 vs osc2"
+    },
+    {
+      "name": "layer4_unison_detune",
+      "group": "layer4_osc",
+      "desc": "Unison voice spread"
+    },
+    {
+      "name": "layer4_amp_attack",
+      "group": "layer4_env",
+      "desc": "Amplitude attack"
+    },
+    {
+      "name": "layer4_amp_decay",
+      "group": "layer4_env",
+      "desc": "Amplitude decay"
+    },
+    {
+      "name": "layer4_amp_sustain",
+      "group": "layer4_env",
+      "desc": "Amplitude sustain level"
+    },
+    {
+      "name": "layer4_amp_release",
+      "group": "layer4_env",
+      "desc": "Amplitude release"
+    },
+    {
+      "name": "layer4_mod_attack",
+      "group": "layer4_env",
+      "desc": "Mod envelope attack"
+    },
+    {
+      "name": "layer4_mod_decay",
+      "group": "layer4_env",
+      "desc": "Mod envelope decay"
+    },
+    {
+      "name": "layer4_mod_sustain",
+      "group": "layer4_env",
+      "desc": "Mod envelope sustain"
+    },
+    {
+      "name": "layer4_mod_release",
+      "group": "layer4_env",
+      "desc": "Mod envelope release"
+    },
+    {
+      "name": "layer4_amp_level",
+      "group": "layer4_env",
+      "desc": "Patch output trim"
+    },
+    {
+      "name": "layer4_mod_to_pitch",
+      "group": "layer4_env",
+      "desc": "Mod env \u2192 pitch"
+    },
+    {
+      "name": "layer4_mod_to_fm",
+      "group": "layer4_env",
+      "desc": "Mod env \u2192 FM index"
+    },
+    {
+      "name": "layer4_mod_to_filter",
+      "group": "layer4_env",
+      "desc": "Mod env \u2192 filter cutoff"
+    },
+    {
+      "name": "layer4_cutoff",
+      "group": "layer4_filter",
+      "desc": "Filter cutoff (log)"
+    },
+    {
+      "name": "layer4_resonance",
+      "group": "layer4_filter",
+      "desc": "Filter Q"
+    },
+    {
+      "name": "layer4_filter_env_amount",
+      "group": "layer4_filter",
+      "desc": "Filter ADSR depth"
+    },
+    {
+      "name": "layer4_filter_mode",
+      "group": "layer4_filter",
+      "desc": "LP / BP / HP mix"
+    },
+    {
+      "name": "layer4_filter_drive",
+      "group": "layer4_filter",
+      "desc": "Pre-filter saturator"
+    },
+    {
+      "name": "layer4_filter_key_track",
+      "group": "layer4_filter",
+      "desc": "Cutoff follows osc1"
+    },
+    {
+      "name": "layer4_lfo_rate",
+      "group": "layer4_lfo",
+      "desc": "LFO rate"
+    },
+    {
+      "name": "layer4_lfo_to_pitch",
+      "group": "layer4_lfo",
+      "desc": "LFO \u2192 pitch"
+    },
+    {
+      "name": "layer4_lfo_to_filter",
+      "group": "layer4_lfo",
+      "desc": "LFO \u2192 cutoff"
+    },
+    {
+      "name": "layer4_lfo_wave",
+      "group": "layer4_lfo",
+      "desc": "LFO sine \u2192 triangle \u2192 square"
+    },
+    {
+      "name": "layer4_delay_time",
+      "group": "layer4_fx",
+      "desc": "Delay time"
+    },
+    {
+      "name": "layer4_delay_feedback",
+      "group": "layer4_fx",
+      "desc": "Delay feedback"
+    },
+    {
+      "name": "layer4_delay_mix",
+      "group": "layer4_fx",
+      "desc": "Delay wet mix"
+    },
+    {
+      "name": "layer4_reverb_mix",
+      "group": "layer4_fx",
+      "desc": "Comb-reverb wet mix"
+    },
+    {
+      "name": "layer4_reverb_decay",
+      "group": "layer4_fx",
+      "desc": "Comb-reverb decay"
+    },
+    {
+      "name": "layer4_pan",
+      "group": "layer4_fx",
+      "desc": "Stereo pan"
+    },
+    {
+      "name": "layer4_chorus_mix",
+      "group": "layer4_fx",
+      "desc": "Detuned chorus mix"
+    },
+    {
+      "name": "layer4_saturation",
+      "group": "layer4_fx",
+      "desc": "Output tanh drive"
+    },
+    {
+      "name": "layer4_output_gain",
+      "group": "layer4_fx",
+      "desc": "Final gain"
+    },
+    {
+      "name": "layer4_brightness",
+      "group": "layer4_fx",
+      "desc": "Spectral tilt EQ"
+    },
+    {
+      "name": "layer5_osc1_wave",
+      "group": "layer5_osc",
+      "desc": "Sine \u2192 saw \u2192 square morph"
+    },
+    {
+      "name": "layer5_osc1_freq",
+      "group": "layer5_osc",
+      "desc": "Carrier frequency (log 40\u20131600 Hz)"
+    },
+    {
+      "name": "layer5_osc1_gain",
+      "group": "layer5_osc",
+      "desc": "Carrier amplitude"
+    },
+    {
+      "name": "layer5_osc2_wave",
+      "group": "layer5_osc",
+      "desc": "Second oscillator waveform morph"
+    },
+    {
+      "name": "layer5_osc2_ratio",
+      "group": "layer5_osc",
+      "desc": "Osc2 frequency ratio vs osc1"
+    },
+    {
+      "name": "layer5_osc2_gain",
+      "group": "layer5_osc",
+      "desc": "Osc2 amplitude"
+    },
+    {
+      "name": "layer5_fm_index",
+      "group": "layer5_osc",
+      "desc": "FM modulation index"
+    },
+    {
+      "name": "layer5_fm_feedback",
+      "group": "layer5_osc",
+      "desc": "FM feedback amount"
+    },
+    {
+      "name": "layer5_mod_ratio",
+      "group": "layer5_osc",
+      "desc": "Modulator / carrier ratio"
+    },
+    {
+      "name": "layer5_mod_wave",
+      "group": "layer5_osc",
+      "desc": "Modulator waveform morph"
+    },
+    {
+      "name": "layer5_detune",
+      "group": "layer5_osc",
+      "desc": "Osc2 cents-style detune"
+    },
+    {
+      "name": "layer5_sub_gain",
+      "group": "layer5_osc",
+      "desc": "Sub oscillator (osc1 / 2)"
+    },
+    {
+      "name": "layer5_noise_gain",
+      "group": "layer5_osc",
+      "desc": "White-noise mix"
+    },
+    {
+      "name": "layer5_osc_phase",
+      "group": "layer5_osc",
+      "desc": "Oscillator start phase"
+    },
+    {
+      "name": "layer5_osc_mix",
+      "group": "layer5_osc",
+      "desc": "Balance osc1 vs osc2"
+    },
+    {
+      "name": "layer5_unison_detune",
+      "group": "layer5_osc",
+      "desc": "Unison voice spread"
+    },
+    {
+      "name": "layer5_amp_attack",
+      "group": "layer5_env",
+      "desc": "Amplitude attack"
+    },
+    {
+      "name": "layer5_amp_decay",
+      "group": "layer5_env",
+      "desc": "Amplitude decay"
+    },
+    {
+      "name": "layer5_amp_sustain",
+      "group": "layer5_env",
+      "desc": "Amplitude sustain level"
+    },
+    {
+      "name": "layer5_amp_release",
+      "group": "layer5_env",
+      "desc": "Amplitude release"
+    },
+    {
+      "name": "layer5_mod_attack",
+      "group": "layer5_env",
+      "desc": "Mod envelope attack"
+    },
+    {
+      "name": "layer5_mod_decay",
+      "group": "layer5_env",
+      "desc": "Mod envelope decay"
+    },
+    {
+      "name": "layer5_mod_sustain",
+      "group": "layer5_env",
+      "desc": "Mod envelope sustain"
+    },
+    {
+      "name": "layer5_mod_release",
+      "group": "layer5_env",
+      "desc": "Mod envelope release"
+    },
+    {
+      "name": "layer5_amp_level",
+      "group": "layer5_env",
+      "desc": "Patch output trim"
+    },
+    {
+      "name": "layer5_mod_to_pitch",
+      "group": "layer5_env",
+      "desc": "Mod env \u2192 pitch"
+    },
+    {
+      "name": "layer5_mod_to_fm",
+      "group": "layer5_env",
+      "desc": "Mod env \u2192 FM index"
+    },
+    {
+      "name": "layer5_mod_to_filter",
+      "group": "layer5_env",
+      "desc": "Mod env \u2192 filter cutoff"
+    },
+    {
+      "name": "layer5_cutoff",
+      "group": "layer5_filter",
+      "desc": "Filter cutoff (log)"
+    },
+    {
+      "name": "layer5_resonance",
+      "group": "layer5_filter",
+      "desc": "Filter Q"
+    },
+    {
+      "name": "layer5_filter_env_amount",
+      "group": "layer5_filter",
+      "desc": "Filter ADSR depth"
+    },
+    {
+      "name": "layer5_filter_mode",
+      "group": "layer5_filter",
+      "desc": "LP / BP / HP mix"
+    },
+    {
+      "name": "layer5_filter_drive",
+      "group": "layer5_filter",
+      "desc": "Pre-filter saturator"
+    },
+    {
+      "name": "layer5_filter_key_track",
+      "group": "layer5_filter",
+      "desc": "Cutoff follows osc1"
+    },
+    {
+      "name": "layer5_lfo_rate",
+      "group": "layer5_lfo",
+      "desc": "LFO rate"
+    },
+    {
+      "name": "layer5_lfo_to_pitch",
+      "group": "layer5_lfo",
+      "desc": "LFO \u2192 pitch"
+    },
+    {
+      "name": "layer5_lfo_to_filter",
+      "group": "layer5_lfo",
+      "desc": "LFO \u2192 cutoff"
+    },
+    {
+      "name": "layer5_lfo_wave",
+      "group": "layer5_lfo",
+      "desc": "LFO sine \u2192 triangle \u2192 square"
+    },
+    {
+      "name": "layer5_delay_time",
+      "group": "layer5_fx",
+      "desc": "Delay time"
+    },
+    {
+      "name": "layer5_delay_feedback",
+      "group": "layer5_fx",
+      "desc": "Delay feedback"
+    },
+    {
+      "name": "layer5_delay_mix",
+      "group": "layer5_fx",
+      "desc": "Delay wet mix"
+    },
+    {
+      "name": "layer5_reverb_mix",
+      "group": "layer5_fx",
+      "desc": "Comb-reverb wet mix"
+    },
+    {
+      "name": "layer5_reverb_decay",
+      "group": "layer5_fx",
+      "desc": "Comb-reverb decay"
+    },
+    {
+      "name": "layer5_pan",
+      "group": "layer5_fx",
+      "desc": "Stereo pan"
+    },
+    {
+      "name": "layer5_chorus_mix",
+      "group": "layer5_fx",
+      "desc": "Detuned chorus mix"
+    },
+    {
+      "name": "layer5_saturation",
+      "group": "layer5_fx",
+      "desc": "Output tanh drive"
+    },
+    {
+      "name": "layer5_output_gain",
+      "group": "layer5_fx",
+      "desc": "Final gain"
+    },
+    {
+      "name": "layer5_brightness",
+      "group": "layer5_fx",
+      "desc": "Spectral tilt EQ"
+    }
+  ],
+  "history": [
+    {
+      "generation": 1,
+      "best": 0.1602518454816735,
+      "branches": [
+        0.36265474275223514,
+        0.321850966619317,
+        0.2607607179380714,
+        0.2964370205072228,
+        0.21101074602449282,
+        0.1602518454816735
+      ],
+      "mean": 0.2688276732205021
+    },
+    {
+      "generation": 2,
+      "best": 0.1310193321194102,
+      "branches": [
+        0.3516792960258817,
+        0.321850966619317,
+        0.2450946105084355,
+        0.1310193321194102,
+        0.21101074602449282,
+        0.1602518454816735
+      ],
+      "mean": 0.23681779946320178
+    },
+    {
+      "generation": 3,
+      "best": 0.08383839717915391,
+      "branches": [
+        0.26630128978337,
+        0.30903226292220004,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.15709419036027705,
+        0.1602518454816735
+      ],
+      "mean": 0.18458955297434745
+    },
+    {
+      "generation": 4,
+      "best": 0.08383839717915391,
+      "branches": [
+        0.19667808513394414,
+        0.22209152141299746,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.15709419036027705,
+        0.1602518454816735
+      ],
+      "mean": 0.15849556194790937
+    },
+    {
+      "generation": 5,
+      "best": 0.08383839717915391,
+      "branches": [
+        0.19667808513394414,
+        0.22209152141299746,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.1263710056827382,
+        0.1602518454816735
+      ],
+      "mean": 0.15337503116831955
+    },
+    {
+      "generation": 6,
+      "best": 0.08383839717915391,
+      "branches": [
+        0.12640608653651364,
+        0.18981775944502577,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.125392908591035,
+        0.13058217312368595
+      ],
+      "mean": 0.1311761094991374
+    },
+    {
+      "generation": 7,
+      "best": 0.08383839717915391,
+      "branches": [
+        0.11358735762824013,
+        0.14160415826384398,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.125392908591035,
+        0.13058217312368595
+      ],
+      "mean": 0.12100405448422819
+    },
+    {
+      "generation": 8,
+      "best": 0.0766321014979061,
+      "branches": [
+        0.11358735762824013,
+        0.12789162161870898,
+        0.08383839717915391,
+        0.1310193321194102,
+        0.125392908591035,
+        0.0766321014979061
+      ],
+      "mean": 0.10972695310574239
+    },
+    {
+      "generation": 9,
+      "best": 0.04983918133148346,
+      "branches": [
+        0.11358735762824013,
+        0.12789162161870898,
+        0.08383839717915391,
+        0.12064666709100087,
+        0.04983918133148346,
+        0.0766321014979061
+      ],
+      "mean": 0.09540588772441556
+    },
+    {
+      "generation": 10,
+      "best": 0.04983918133148346,
+      "branches": [
+        0.06486820528287962,
+        0.10291544011308486,
+        0.08356008472949625,
+        0.10545124960883782,
+        0.04983918133148346,
+        0.0766321014979061
+      ],
+      "mean": 0.08054437709394803
+    },
+    {
+      "generation": 11,
+      "best": 0.04926888102416874,
+      "branches": [
+        0.06486820528287962,
+        0.09389809430842713,
+        0.0804284104264487,
+        0.10545124960883782,
+        0.04926888102416874,
+        0.0766321014979061
+      ],
+      "mean": 0.07842449035811135
+    },
+    {
+      "generation": 12,
+      "best": 0.04926888102416874,
+      "branches": [
+        0.06486820528287962,
+        0.0717075263065881,
+        0.0690363790593394,
+        0.09986027908416777,
+        0.04926888102416874,
+        0.0766321014979061
+      ],
+      "mean": 0.0718955620425083
+    },
+    {
+      "generation": 13,
+      "best": 0.04926888102416874,
+      "branches": [
+        0.06486820528287962,
+        0.0717075263065881,
+        0.0690363790593394,
+        0.06478595852944939,
+        0.04926888102416874,
+        0.0766321014979061
+      ],
+      "mean": 0.06604984195005524
+    },
+    {
+      "generation": 14,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.05149433373246324,
+        0.06478595852944939,
+        0.04643857342286338,
+        0.0766321014979061
+      ],
+      "mean": 0.056921184739412156
+    },
+    {
+      "generation": 15,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.038750603970448584,
+        0.06478595852944939,
+        0.043033699251395795,
+        0.0766321014979061
+      ],
+      "mean": 0.05422975075049844
+    },
+    {
+      "generation": 16,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.038750603970448584,
+        0.06478595852944939,
+        0.043033699251395795,
+        0.0766321014979061
+      ],
+      "mean": 0.05422975075049844
+    },
+    {
+      "generation": 17,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.038750603970448584,
+        0.03924039046774243,
+        0.043008591192757,
+        0.0766321014979061
+      ],
+      "mean": 0.049967971397107486
+    },
+    {
+      "generation": 18,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.03816799390272683,
+        0.03924039046774243,
+        0.043008591192757,
+        0.06562483082274351
+      ],
+      "mean": 0.04803632460662677
+    },
+    {
+      "generation": 19,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.03816799390272683,
+        0.03924039046774243,
+        0.043008591192757,
+        0.05531586180265333
+      ],
+      "mean": 0.0463181631032784
+    },
+    {
+      "generation": 20,
+      "best": 0.03730793597091119,
+      "branches": [
+        0.06486820528287962,
+        0.03730793597091119,
+        0.03816799390272683,
+        0.03924039046774243,
+        0.04275300817715649,
+        0.05531586180265333
+      ],
+      "mean": 0.046275565934011643
+    },
+    {
+      "generation": 21,
+      "best": 0.03053032878796314,
+      "branches": [
+        0.06486820528287962,
+        0.036861006229194616,
+        0.03816799390272683,
+        0.03924039046774243,
+        0.03053032878796314,
+        0.05531586180265333
+      ],
+      "mean": 0.044163964412193314
+    },
+    {
+      "generation": 22,
+      "best": 0.02876820335759618,
+      "branches": [
+        0.06486820528287962,
+        0.032038401401025644,
+        0.033247822728313295,
+        0.03924039046774243,
+        0.02876820335759618,
+        0.05531586180265333
+      ],
+      "mean": 0.04224648084003507
+    },
+    {
+      "generation": 23,
+      "best": 0.026996100422692137,
+      "branches": [
+        0.06486820528287962,
+        0.026996100422692137,
+        0.029966604308897707,
+        0.03924039046774243,
+        0.02876820335759618,
+        0.05531586180265333
+      ],
+      "mean": 0.0408592276070769
+    },
+    {
+      "generation": 24,
+      "best": 0.026138655692052575,
+      "branches": [
+        0.06486820528287962,
+        0.026996100422692137,
+        0.029966604308897707,
+        0.03924039046774243,
+        0.026138655692052575,
+        0.05531586180265333
+      ],
+      "mean": 0.040420969662819634
+    },
+    {
+      "generation": 25,
+      "best": 0.023362924245503364,
+      "branches": [
+        0.06486820528287962,
+        0.023362924245503364,
+        0.029966604308897707,
+        0.03182128306745871,
+        0.026138655692052575,
+        0.05531586180265333
+      ],
+      "mean": 0.038578922399907546
+    },
+    {
+      "generation": 26,
+      "best": 0.01326626984660381,
+      "branches": [
+        0.06486820528287962,
+        0.01326626984660381,
+        0.027065900879158892,
+        0.022058916096982708,
+        0.026138655692052575,
+        0.054767689224668854
+      ],
+      "mean": 0.03469427283705774
+    }
+  ]
+}

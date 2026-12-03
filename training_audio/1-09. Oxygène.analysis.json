@@ -1,0 +1,103 @@
+{
+  "file": {
+    "name": "1-09. Oxygène.mp3",
+    "format": "mp3",
+    "sizeBytes": 1903535,
+    "approxBitrateKbps": 234
+  },
+  "audio": {
+    "durationSeconds": 65.15,
+    "durationFormatted": "1:05",
+    "sampleRateHz": 48000,
+    "channels": 2
+  },
+  "tempo": {
+    "bpm": 148
+  },
+  "key": {
+    "root": "A",
+    "scale": "minor",
+    "name": "A minor",
+    "camelot": "8A",
+    "confidence": 0.91
+  },
+  "loudness": {
+    "integratedLUFS": -28.3,
+    "peakDbFS": -10.5
+  },
+  "structure": {
+    "segmentSeconds": 4.07,
+    "note": "Coarse RMS loudness (dBFS) per time segment from start to end — use it to infer arrangement: quiet intros, builds, drops, outros.",
+    "energyTimeline": [
+      {
+        "t": 0,
+        "db": -58.8
+      },
+      {
+        "t": 4.1,
+        "db": -47.8
+      },
+      {
+        "t": 8.1,
+        "db": -36.8
+      },
+      {
+        "t": 12.2,
+        "db": -36
+      },
+      {
+        "t": 16.3,
+        "db": -27.8
+      },
+      {
+        "t": 20.4,
+        "db": -29.2
+      },
+      {
+        "t": 24.4,
+        "db": -28.7
+      },
+      {
+        "t": 28.5,
+        "db": -35
+      },
+      {
+        "t": 32.6,
+        "db": -39
+      },
+      {
+        "t": 36.6,
+        "db": -38.9
+      },
+      {
+        "t": 40.7,
+        "db": -35.8
+      },
+      {
+        "t": 44.8,
+        "db": -32.3
+      },
+      {
+        "t": 48.9,
+        "db": -43.6
+      },
+      {
+        "t": 52.9,
+        "db": -49.3
+      },
+      {
+        "t": 57,
+        "db": -51.6
+      },
+      {
+        "t": 61.1,
+        "db": -51.6
+      }
+    ]
+  },
+  "analysis": {
+    "method": "In-browser DSP: autocorrelation tempo, Krumhansl-Schmuckler key, ITU-R BS.1770-4 loudness. BPM and key are estimates.",
+    "tool": "SnipSound Audio-to-JSON",
+    "url": "https://snipsound.com/tools/audio-to-json/"
+  }
+}
