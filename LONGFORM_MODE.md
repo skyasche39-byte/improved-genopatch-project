@@ -11,6 +11,12 @@ The default launcher starts `run_longform.py`, which uses the long-form runner i
 
 Run from a terminal with `python longform_genopatch.py --cli path/to/reference.wav`. Use `python longform_genopatch.py --cli --self-test` to try the built-in demo. The GUI's **Load WAV** button accepts files up to 120 seconds as well.
 
+## Import audio with the GUI
+
+Run `Import-Training-Audio.bat` on Windows, or `python training_audio_importer.py` from a terminal. Choose a WAV/AIFF audio file and click **Analyze and add to training folder**. The tool runs the Genopatch patch search, validates the resulting 240 normalized genes, and copies the audio plus a matching `.json` sidecar into `training_audio/`. Existing names are kept; a number is added when needed to avoid overwriting.
+
+These are estimated/pseudo-labels: audio alone cannot determine the exact synthesizer settings that created it. The search finds a patch that approximates the audio, and saves that estimated patch as the label. For true supervised labels, use audio rendered from a known Genopatch patch and its actual gene values.
+
 ## Faster training and quality
 
 `run_longform.py` selects fast defaults (16 synthetic examples, 2 epochs, one neural ensemble member) so startup training stays short on ordinary CPUs. Increase the training examples, epochs, and search settings in the settings dialog or CLI when you can trade longer runtime for a more thoroughly trained proposal/search. The compact MLP reduces per-epoch matrix work compared with the former wider/deeper network. A model trained from random synthetic patches is still limited; paired audio and gene labels are needed for meaningful supervised learning from real examples.
