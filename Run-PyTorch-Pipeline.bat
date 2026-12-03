@@ -32,8 +32,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem This launcher previously skipped dependency installation, so a clean install
-rem failed immediately when importing torch, NumPy, or SciPy.
 echo Checking and installing project dependencies...
 "%PYTHON%" %PYARGS% -m pip install -r "%~dp0requirements.txt"
 if errorlevel 1 (
@@ -42,57 +40,20 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem Double-clicking opens a small menu. Command-line arguments are forwarded unchanged.
+rem No arguments opens the PyTorch desktop UI. Explicit train/match commands stay CLI.
 if not "%~1"=="" goto run_command
-
-:menu
-cls
-echo === Genopatch PyTorch audio pipeline ===
-echo.
-echo 1. Train / refresh the PyTorch model
-echo 2. Match a WAV file
-echo 3. Exit
-echo.
-set "CHOICE="
-set /p "CHOICE=Choose 1, 2, or 3: "
-if "%CHOICE%"=="1" goto train
-if "%CHOICE%"=="2" goto match
-if "%CHOICE%"=="3" exit /b 0
-echo Please enter 1, 2, or 3.
-pause
-goto menu
-
-:train
-echo.
-echo Training the starter model. This may take a while, especially on CPU.
-"%PYTHON%" %PYARGS% "%~dp0torch_audio_pipeline.py" train --synthetic-examples 64 --epochs 10 --device auto
-goto finish
-
-:match
-echo.
-set "INPUT="
-set /p "INPUT=Enter the full path to a WAV file (you can drag it here): "
-set "INPUT=%INPUT:"=%"
-if not defined INPUT (
-    echo No input file was entered.
+"%PYTHON%" %PYARGS% "%~dp0torch_pipeline_ui.py"
+set "ERR=%ERRORLEVEL%"
+if not "%ERR%"=="0" (
+    echo PyTorch UI exited with code %ERR%.
     pause
-    goto menu
 )
-if not exist "%INPUT%" (
-    echo File not found: "%INPUT%"
-    pause
-    goto menu
-)
-"%PYTHON%" %PYARGS% "%~dp0torch_audio_pipeline.py" match "%INPUT%" --device auto
-goto finish
+exit /b %ERR%
 
 :run_command
 "%PYTHON%" %PYARGS% "%~dp0torch_audio_pipeline.py" %*
-
-:finish
 set "ERR=%ERRORLEVEL%"
 if not "%ERR%"=="0" (
-    echo.
     echo PyTorch pipeline exited with code %ERR%.
     pause
     exit /b %ERR%
